@@ -52,24 +52,23 @@ export function summarize(rows, freq, end) {
 }
 
 export function dataset(end, scores, prices) {
-  const rows = [], gaps = [];
+  const rows = [];
   for (let date = firstRequired(end); date <= end; date = shift(date, 1)) {
     const index = scores.get(date), price = prices.get(date);
     if (!Number.isFinite(price) || price <= 0) throw Error('Missing or invalid BTC-USD close: ' + date);
-    // The provider skipped this date in its historical feed. Accept a later correction.
-    if (index === undefined && date === '2024-10-26' && date < end) {
-      gaps.push(date);
-      continue;
-    }
-    if (!Number.isInteger(index) || index < 0 || index > 100) throw Error('Missing or invalid Fear & Greed: ' + date);
+    if (!Number.isInteger(index) || index < 0 || index > 100) throw Error('Missing or invalid CoinMarketCap score: ' + date);
     rows.push({ date, index, price });
   }
   const series = Object.fromEntries(Object.keys(months).map(freq => [freq, summarize(rows, freq, end)]));
-  return { asOf: end, timezone: 'UTC', currency: 'USD', missingIndex: gaps, series };
+  return { asOf: end, timezone: 'UTC', currency: 'USD',
+    indexSource: 'CoinMarketCap', priceSource: 'Coinbase Exchange', missingIndex: [], series };
 }
 
 export function validate(data) {
   const { asOf, series, missingIndex } = data;
+  if (data.indexSource !== 'CoinMarketCap' || data.priceSource !== 'Coinbase Exchange')
+    throw Error('Unexpected data sources. Run npm run refresh to rebuild the series.');
+  if (!Array.isArray(missingIndex) || missingIndex.length) throw Error('Incomplete CoinMarketCap series');
   if (dateOf(Date.parse(asOf)) !== asOf || asOf >= dateOf(Date.now())) throw Error('Expected a closed UTC date');
   for (const [freq, length] of Object.entries(months)) {
     const { cutoff, periods } = series[freq];
@@ -79,9 +78,8 @@ export function validate(data) {
       const [start, until] = bounds(next, freq);
       const end = until < asOf ? until : asOf;
       const n = days(start, end);
-      const missing = missingIndex.filter(date => date >= start && date <= end).length;
       if (p.start !== start || p.end !== end || p.partial !== (end < until) ||
-          p.end < cutoff || p.days !== n || p.count !== n - missing || p.count < 1)
+          p.end < cutoff || p.days !== n || p.count !== n || p.count < 1)
         throw Error('Bad coverage: ' + freq + ' ' + p.end);
       if (!Number.isInteger(p.index) || ![p.index, p.meanIndex].every(x => Number.isFinite(x) && x >= 0 && x <= 100) ||
           ![p.price, p.meanPrice].every(x => Number.isFinite(x) && x > 0) ||

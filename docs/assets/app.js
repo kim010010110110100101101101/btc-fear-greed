@@ -9,13 +9,13 @@ const changeClass = n => n > 0 ? 'pos' : n < 0 ? 'neg' : '';
 const freqNames = {day:'日',week:'周',month:'月',quarter:'季'};
 const windows = {day:'近 3 个月',week:'近 1 年',month:'近 3 年',quarter:'近 3 年'};
 const moods = [
-  [25, '极度恐慌', '#ee605b', '#c94037', '#ffedeb'],
-  [46, '恐慌', '#fb9c4f', '#b85a12', '#fff1e5'],
-  [54, '中性', '#f4c84e', '#956c00', '#fff7db'],
-  [75, '贪婪', '#79c6a6', '#168063', '#e7f8f1'],
-  [100,'极度贪婪', '#11aa87', '#08785d', '#def8ef']
+  [0,  '极度恐慌', '#ee605b', '#c94037', '#ffedeb'],
+  [20, '恐慌', '#fb9c4f', '#b85a12', '#fff1e5'],
+  [40, '中性', '#f4c84e', '#956c00', '#fff7db'],
+  [60, '贪婪', '#79c6a6', '#168063', '#e7f8f1'],
+  [80, '极度贪婪', '#11aa87', '#08785d', '#def8ef']
 ];
-const mood = value => moods.find(([limit]) => value <= limit);
+const mood = value => moods.findLast(([start]) => value >= start);
 const tagStyle = m => '--color:' + m[3] + ';--tint:' + m[4];
 const pageSize = 10;
 const params = new URLSearchParams(location.search);
@@ -33,16 +33,12 @@ function active(id, key) {
 
 function gauge(score) {
   const point = (v, radius) => [73 - radius * Math.cos(Math.PI*v/100), 74 - radius * Math.sin(Math.PI*v/100)];
-  // Five equal visual sectors. Map each category to its own sector.
-  let v = 0, previous = 0;
   let svg = '';
-  moods.forEach(([max,,color], i) => {
-    if (score >= previous && score <= max) v = 20*i + 20*(score - previous)/(max - previous);
-    previous = max;
-    svg += '<path d="M' + point(20*i+.8,61) + ' A61 61 0 0 1 ' + point(20*i+19.2,61) +
+  moods.forEach(([start,,color]) => {
+    svg += '<path d="M' + point(start+.8,61) + ' A61 61 0 0 1 ' + point(start+19.2,61) +
       '" stroke="' + color + '" stroke-width="13" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="76 24" stroke-dashoffset="-12"/>';
   });
-  return svg + '<path d="M68 74L73 17L78 74Z" transform="rotate(' + ((v-50)*1.8) + ' 73 74)" fill="#21344f"/>' +
+  return svg + '<path d="M68 74L73 17L78 74Z" transform="rotate(' + ((score-50)*1.8) + ' 73 74)" fill="#21344f"/>' +
     '<circle cx="73" cy="74" r="7" fill="#21344f"/><circle cx="73" cy="74" r="2.5" fill="white"/>' +
     '<g fill="#738299" font-size="11"><text x="6" y="89">0</text><text x="140" y="89" text-anchor="end">100</text></g>';
 }
@@ -172,13 +168,13 @@ function table() {
 }
 
 function download() {
-  const lines = [['起始日 UTC','截止日 UTC','周期','状态','期末指数','期末情绪','BTC 收盘价 USD','指数日均值','日均情绪','BTC 日均价 USD','有效天数','已过天数']];
+  const lines = [['起始日 UTC','截止日 UTC','周期','状态','CoinMarketCap 期末指数','期末情绪','BTC 收盘价 USD','CoinMarketCap 指数日均值','日均情绪','BTC 日均价 USD','有效天数','已过天数']];
   for (const p of rows) lines.push([p.start,p.end,freqNames[freq],p.partial?'进行中':'已结束',p.index,mood(p.index)[1],p.price,
     p.meanIndex,mood(p.meanIndex)[1],p.meanPrice,p.count,p.days]);
   const csv = '\uFEFF'+lines.map(row => row.join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv],{ type:'text/csv;charset=utf-8' }));
-  a.download = 'BTC-'+freq+'-'+data.asOf+'.csv';
+  a.download = 'BTC-CMC-'+freq+'-'+data.asOf+'.csv';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
@@ -267,13 +263,13 @@ function bind() {
 async function init() {
   const embedded = $('#embedded');
   data = embedded ? JSON.parse(embedded.textContent) : await (await fetch('data/index.json',{cache:'no-cache'})).json();
+  if (data.indexSource !== 'CoinMarketCap') throw Error('Expected CoinMarketCap index data');
   text('#asOf',data.asOf);
   const stale = Date.now()-Date.parse(data.asOf) > 51*3600000;
   $('.updated').classList.toggle('stale',stale);
   $('#notice').hidden = !stale;
   if (stale) text('#notice','数据截至 '+data.asOf+' UTC，最新收盘数据尚未更新。'+(embedded?'离线文件仅包含生成时的记录。':''));
-  text('#coverage','每天北京时间 08:35 更新，12:35 复查。仅计算已收盘日。'+(data.missingIndex.length ?
-    '指数源缺少 '+data.missingIndex.join('、')+'，相关周期的两项均值都跳过该日，明细列出有效天数。' : '当前窗口内无缺失。'));
+  text('#coverage','每天北京时间 08:35 更新，12:35 复查。所有日期均须有 CMC 指数和 BTC 收盘价，缺少任一数据时保留上次完整结果。');
   render();
   bind();
 }

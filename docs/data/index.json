@@ -2,9 +2,9 @@
   "asOf": "2026-12-26",
   "timezone": "UTC",
   "currency": "USD",
-  "missingIndex": [
-    "2024-10-26"
-  ],
+  "indexSource": "CoinMarketCap",
+  "priceSource": "Coinbase Exchange",
+  "missingIndex": [],
   "series": {
     "day": {
       "cutoff": "2026-09-26",
@@ -15,9 +15,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 74,
+          "index": 73,
           "price": 84416.65,
-          "meanIndex": 74,
+          "meanIndex": 73,
           "meanPrice": 84416.65
         },
         {
@@ -26,9 +26,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 70,
+          "index": 72,
           "price": 84462.14,
-          "meanIndex": 70,
+          "meanIndex": 72,
           "meanPrice": 84462.14
         },
         {
@@ -37,9 +37,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 74,
+          "index": 70,
           "price": 83456.74,
-          "meanIndex": 74,
+          "meanIndex": 70,
           "meanPrice": 83456.74
         },
         {
@@ -48,9 +48,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 73,
+          "index": 68,
           "price": 83638.42,
-          "meanIndex": 73,
+          "meanIndex": 68,
           "meanPrice": 83638.42
         },
         {
@@ -59,9 +59,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 71,
+          "index": 67,
           "price": 83556.14,
-          "meanIndex": 71,
+          "meanIndex": 67,
           "meanPrice": 83556.14
         },
         {
@@ -70,9 +70,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 74,
+          "index": 69,
           "price": 84848.73,
-          "meanIndex": 74,
+          "meanIndex": 69,
           "meanPrice": 84848.73
         },
         {
@@ -81,9 +81,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 72,
+          "index": 67,
           "price": 84504.88,
-          "meanIndex": 72,
+          "meanIndex": 67,
           "meanPrice": 84504.88
         },
         {
@@ -103,9 +103,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 65,
+          "index": 70,
           "price": 86507.11,
-          "meanIndex": 65,
+          "meanIndex": 70,
           "meanPrice": 86507.11
         },
         {
@@ -114,9 +114,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 70,
+          "index": 67,
           "price": 85748.96,
-          "meanIndex": 70,
+          "meanIndex": 67,
           "meanPrice": 85748.96
         },
         {
@@ -125,9 +125,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 73,
+          "index": 67,
           "price": 85539.77,
-          "meanIndex": 73,
+          "meanIndex": 67,
           "meanPrice": 85539.77
         },
         {
@@ -136,9 +136,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 71,
+          "index": 61,
           "price": 83275.06,
-          "meanIndex": 71,
+          "meanIndex": 61,
           "meanPrice": 83275.06
         },
         {
@@ -147,9 +147,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 64,
+          "index": 56,
           "price": 81692.79,
-          "meanIndex": 64,
+          "meanIndex": 56,
           "meanPrice": 81692.79
         },
         {
@@ -158,9 +158,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 59,
+          "index": 56,
           "price": 82544.71,
-          "meanIndex": 59,
+          "meanIndex": 56,
           "meanPrice": 82544.71
         },
         {
@@ -169,9 +169,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 64,
+          "index": 57,
           "price": 82910.8,
-          "meanIndex": 64,
+          "meanIndex": 57,
           "meanPrice": 82910.8
         },
         {
@@ -180,9 +180,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 61,
+          "index": 58,
           "price": 83678.29,
-          "meanIndex": 61,
+          "meanIndex": 58,
           "meanPrice": 83678.29
         },
         {
@@ -191,9 +191,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 69,
+          "index": 53,
           "price": 81742.5,
-          "meanIndex": 69,
+          "meanIndex": 53,
           "meanPrice": 81742.5
         },
         {
@@ -202,9 +202,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 57,
+          "index": 55,
           "price": 83101.99,
-          "meanIndex": 57,
+          "meanIndex": 55,
           "meanPrice": 83101.99
         },
         {
@@ -213,9 +213,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 62,
+          "index": 50,
           "price": 81566.29,
-          "meanIndex": 62,
+          "meanIndex": 50,
           "meanPrice": 81566.29
         },
         {
@@ -224,9 +224,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 53,
+          "index": 51,
           "price": 82131.46,
-          "meanIndex": 53,
+          "meanIndex": 51,
           "meanPrice": 82131.46
         },
         {
@@ -235,9 +235,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 63,
+          "index": 50,
           "price": 81500.04,
-          "meanIndex": 63,
+          "meanIndex": 50,
           "meanPrice": 81500.04
         },
         {
@@ -246,9 +246,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 55,
+          "index": 48,
           "price": 81378.21,
-          "meanIndex": 55,
+          "meanIndex": 48,
           "meanPrice": 81378.21
         },
         {
@@ -257,9 +257,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 53,
+          "index": 49,
           "price": 82006.85,
-          "meanIndex": 53,
+          "meanIndex": 49,
           "meanPrice": 82006.85
         },
         {
@@ -268,9 +268,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 59,
+          "index": 49,
           "price": 81837.69,
-          "meanIndex": 59,
+          "meanIndex": 49,
           "meanPrice": 81837.69
         },
         {
@@ -279,9 +279,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 55,
+          "index": 51,
           "price": 82938.26,
-          "meanIndex": 55,
+          "meanIndex": 51,
           "meanPrice": 82938.26
         },
         {
@@ -290,9 +290,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 63,
+          "index": 54,
           "price": 84024.67,
-          "meanIndex": 63,
+          "meanIndex": 54,
           "meanPrice": 84024.67
         },
         {
@@ -301,9 +301,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 68,
+          "index": 48,
           "price": 81307.16,
-          "meanIndex": 68,
+          "meanIndex": 48,
           "meanPrice": 81307.16
         },
         {
@@ -312,9 +312,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 50,
+          "index": 47,
           "price": 81078.04,
-          "meanIndex": 50,
+          "meanIndex": 47,
           "meanPrice": 81078.04
         },
         {
@@ -323,9 +323,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 51,
+          "index": 46,
           "price": 80769.67,
-          "meanIndex": 51,
+          "meanIndex": 46,
           "meanPrice": 80769.67
         },
         {
@@ -334,9 +334,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 54,
+          "index": 43,
           "price": 80053.16,
-          "meanIndex": 54,
+          "meanIndex": 43,
           "meanPrice": 80053.16
         },
         {
@@ -345,9 +345,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 50,
+          "index": 43,
           "price": 80008.79,
-          "meanIndex": 50,
+          "meanIndex": 43,
           "meanPrice": 80008.79
         },
         {
@@ -356,9 +356,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 48,
+          "index": 45,
           "price": 80799.51,
-          "meanIndex": 48,
+          "meanIndex": 45,
           "meanPrice": 80799.51
         },
         {
@@ -367,9 +367,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 51,
+          "index": 46,
           "price": 81249.31,
-          "meanIndex": 51,
+          "meanIndex": 46,
           "meanPrice": 81249.31
         },
         {
@@ -378,9 +378,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 51,
+          "index": 38,
           "price": 77780.33,
-          "meanIndex": 51,
+          "meanIndex": 38,
           "meanPrice": 77780.33
         },
         {
@@ -389,9 +389,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 30,
+          "index": 36,
           "price": 77180.42,
-          "meanIndex": 30,
+          "meanIndex": 36,
           "meanPrice": 77180.42
         },
         {
@@ -400,9 +400,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 30,
+          "index": 36,
           "price": 77423.98,
-          "meanIndex": 30,
+          "meanIndex": 36,
           "meanPrice": 77423.98
         },
         {
@@ -411,9 +411,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 34,
+          "index": 36,
           "price": 78230.55,
-          "meanIndex": 34,
+          "meanIndex": 36,
           "meanPrice": 78230.55
         },
         {
@@ -422,9 +422,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 37,
+          "index": 33,
           "price": 76674.13,
-          "meanIndex": 37,
+          "meanIndex": 33,
           "meanPrice": 76674.13
         },
         {
@@ -433,9 +433,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 26,
+          "index": 35,
           "price": 77336.75,
-          "meanIndex": 26,
+          "meanIndex": 35,
           "meanPrice": 77336.75
         },
         {
@@ -444,9 +444,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 34,
+          "index": 42,
           "price": 80428.31,
-          "meanIndex": 34,
+          "meanIndex": 42,
           "meanPrice": 80428.31
         },
         {
@@ -455,9 +455,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 50,
+          "index": 32,
           "price": 75969.06,
-          "meanIndex": 50,
+          "meanIndex": 32,
           "meanPrice": 75969.06
         },
         {
@@ -466,9 +466,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 28,
+          "index": 31,
           "price": 75731.04,
-          "meanIndex": 28,
+          "meanIndex": 31,
           "meanPrice": 75731.04
         },
         {
@@ -477,9 +477,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 25,
+          "index": 32,
           "price": 75753.96,
-          "meanIndex": 25,
+          "meanIndex": 32,
           "meanPrice": 75753.96
         },
         {
@@ -488,9 +488,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 28,
+          "index": 29,
           "price": 74754.08,
-          "meanIndex": 28,
+          "meanIndex": 29,
           "meanPrice": 74754.08
         },
         {
@@ -510,9 +510,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 32,
+          "index": 26,
           "price": 73697.87,
-          "meanIndex": 32,
+          "meanIndex": 26,
           "meanPrice": 73697.87
         },
         {
@@ -521,9 +521,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 29,
+          "index": 26,
           "price": 73927.63,
-          "meanIndex": 29,
+          "meanIndex": 26,
           "meanPrice": 73927.63
         },
         {
@@ -532,9 +532,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 28,
+          "index": 22,
           "price": 71369.9,
-          "meanIndex": 28,
+          "meanIndex": 22,
           "meanPrice": 71369.9
         },
         {
@@ -543,9 +543,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 20,
+          "index": 18,
           "price": 68236.54,
-          "meanIndex": 20,
+          "meanIndex": 18,
           "meanPrice": 68236.54
         },
         {
@@ -554,9 +554,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 13,
+          "index": 14,
           "price": 64118.79,
-          "meanIndex": 13,
+          "meanIndex": 14,
           "meanPrice": 64118.79
         },
         {
@@ -565,9 +565,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 10,
+          "index": 13,
           "price": 65315.35,
-          "meanIndex": 10,
+          "meanIndex": 13,
           "meanPrice": 65315.35
         },
         {
@@ -576,9 +576,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 10,
+          "index": 13,
           "price": 64816.79,
-          "meanIndex": 10,
+          "meanIndex": 13,
           "meanPrice": 64816.79
         },
         {
@@ -587,9 +587,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 12,
+          "index": 13,
           "price": 64873.18,
-          "meanIndex": 12,
+          "meanIndex": 13,
           "meanPrice": 64873.18
         },
         {
@@ -598,9 +598,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 11,
+          "index": 12,
           "price": 62981.71,
-          "meanIndex": 11,
+          "meanIndex": 12,
           "meanPrice": 62981.71
         },
         {
@@ -620,9 +620,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 12,
+          "index": 8,
           "price": 58814.99,
-          "meanIndex": 12,
+          "meanIndex": 8,
           "meanPrice": 58814.99
         },
         {
@@ -631,9 +631,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 12,
+          "index": 8,
           "price": 60086,
-          "meanIndex": 12,
+          "meanIndex": 8,
           "meanPrice": 60086
         },
         {
@@ -642,9 +642,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 11,
+          "index": 8,
           "price": 61163.01,
-          "meanIndex": 11,
+          "meanIndex": 8,
           "meanPrice": 61163.01
         },
         {
@@ -653,9 +653,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 11,
+          "index": 9,
           "price": 61189.97,
-          "meanIndex": 11,
+          "meanIndex": 9,
           "meanPrice": 61189.97
         },
         {
@@ -664,9 +664,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 11,
+          "index": 9,
           "price": 59740.87,
-          "meanIndex": 11,
+          "meanIndex": 9,
           "meanPrice": 59740.87
         },
         {
@@ -675,9 +675,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 13,
+          "index": 9,
           "price": 60383.51,
-          "meanIndex": 13,
+          "meanIndex": 9,
           "meanPrice": 60383.51
         },
         {
@@ -686,9 +686,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 11,
+          "index": 10,
           "price": 60495.57,
-          "meanIndex": 11,
+          "meanIndex": 10,
           "meanPrice": 60495.57
         },
         {
@@ -697,9 +697,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 12,
+          "index": 9,
           "price": 59858.49,
-          "meanIndex": 12,
+          "meanIndex": 9,
           "meanPrice": 59858.49
         },
         {
@@ -708,9 +708,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 10,
+          "index": 9,
           "price": 59315.85,
-          "meanIndex": 10,
+          "meanIndex": 9,
           "meanPrice": 59315.85
         },
         {
@@ -719,9 +719,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 11,
+          "index": 9,
           "price": 59938.8,
-          "meanIndex": 11,
+          "meanIndex": 9,
           "meanPrice": 59938.8
         },
         {
@@ -730,9 +730,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 19,
+          "index": 10,
           "price": 59539.5,
-          "meanIndex": 19,
+          "meanIndex": 10,
           "meanPrice": 59539.5
         },
         {
@@ -741,9 +741,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 12,
+          "index": 10,
           "price": 59626.54,
-          "meanIndex": 12,
+          "meanIndex": 10,
           "meanPrice": 59626.54
         },
         {
@@ -752,9 +752,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 12,
+          "index": 10,
           "price": 58856.59,
-          "meanIndex": 12,
+          "meanIndex": 10,
           "meanPrice": 58856.59
         },
         {
@@ -763,9 +763,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 13,
+          "index": 7,
           "price": 52752.73,
-          "meanIndex": 13,
+          "meanIndex": 7,
           "meanPrice": 52752.73
         },
         {
@@ -774,9 +774,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 6,
+          "index": 3,
           "price": 45429.12,
-          "meanIndex": 6,
+          "meanIndex": 3,
           "meanPrice": 45429.12
         },
         {
@@ -785,9 +785,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 9,
+          "index": 2,
           "price": 43021.46,
-          "meanIndex": 9,
+          "meanIndex": 2,
           "meanPrice": 43021.46
         },
         {
@@ -796,9 +796,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 8,
+          "index": 3,
           "price": 46390.51,
-          "meanIndex": 8,
+          "meanIndex": 3,
           "meanPrice": 46390.51
         },
         {
@@ -807,9 +807,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 6,
+          "index": 3,
           "price": 47399.07,
-          "meanIndex": 6,
+          "meanIndex": 3,
           "meanPrice": 47399.07
         },
         {
@@ -818,9 +818,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 7,
+          "index": 3,
           "price": 47283.62,
-          "meanIndex": 7,
+          "meanIndex": 3,
           "meanPrice": 47283.62
         },
         {
@@ -840,9 +840,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 5,
+          "index": 4,
           "price": 46884.03,
-          "meanIndex": 5,
+          "meanIndex": 4,
           "meanPrice": 46884.03
         },
         {
@@ -851,9 +851,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 5,
+          "index": 4,
           "price": 46934.52,
-          "meanIndex": 5,
+          "meanIndex": 4,
           "meanPrice": 46934.52
         },
         {
@@ -862,9 +862,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 7,
+          "index": 5,
           "price": 47606.49,
-          "meanIndex": 7,
+          "meanIndex": 5,
           "meanPrice": 47606.49
         },
         {
@@ -873,9 +873,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 7,
+          "index": 5,
           "price": 47568.4,
-          "meanIndex": 7,
+          "meanIndex": 5,
           "meanPrice": 47568.4
         },
         {
@@ -884,9 +884,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 6,
+          "index": 5,
           "price": 45702.56,
-          "meanIndex": 6,
+          "meanIndex": 5,
           "meanPrice": 45702.56
         },
         {
@@ -906,9 +906,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 6,
+          "index": 4,
           "price": 43982.33,
-          "meanIndex": 6,
+          "meanIndex": 4,
           "meanPrice": 43982.33
         },
         {
@@ -917,9 +917,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 8,
+          "index": 5,
           "price": 44770.85,
-          "meanIndex": 8,
+          "meanIndex": 5,
           "meanPrice": 44770.85
         },
         {
@@ -928,9 +928,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 10,
+          "index": 6,
           "price": 45696.65,
-          "meanIndex": 10,
+          "meanIndex": 6,
           "meanPrice": 45696.65
         },
         {
@@ -939,9 +939,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 12,
+          "index": 8,
           "price": 47045.29,
-          "meanIndex": 12,
+          "meanIndex": 8,
           "meanPrice": 47045.29
         },
         {
@@ -950,9 +950,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 13,
+          "index": 8,
           "price": 46402.85,
-          "meanIndex": 13,
+          "meanIndex": 8,
           "meanPrice": 46402.85
         },
         {
@@ -961,9 +961,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 14,
+          "index": 7,
           "price": 44995.99,
-          "meanIndex": 14,
+          "meanIndex": 7,
           "meanPrice": 44995.99
         },
         {
@@ -972,9 +972,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 12,
+          "index": 9,
           "price": 47976.41,
-          "meanIndex": 12,
+          "meanIndex": 9,
           "meanPrice": 47976.41
         },
         {
@@ -983,9 +983,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 10,
+          "index": 9,
           "price": 47002.85,
-          "meanIndex": 10,
+          "meanIndex": 9,
           "meanPrice": 47002.85
         },
         {
@@ -994,9 +994,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 13,
+          "index": 11,
           "price": 49181.35,
-          "meanIndex": 13,
+          "meanIndex": 11,
           "meanPrice": 49181.35
         },
         {
@@ -1005,9 +1005,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 15,
+          "index": 12,
           "price": 49873.28,
-          "meanIndex": 15,
+          "meanIndex": 12,
           "meanPrice": 49873.28
         },
         {
@@ -1016,9 +1016,9 @@
           "partial": false,
           "count": 1,
           "days": 1,
-          "index": 15,
+          "index": 12,
           "price": 49303.86,
-          "meanIndex": 15,
+          "meanIndex": 12,
           "meanPrice": 49303.86
         }
       ]
@@ -1032,9 +1032,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 24,
+          "index": 29,
           "price": 87877.29,
-          "meanIndex": 23.29,
+          "meanIndex": 28.14,
           "meanPrice": 87678.3
         },
         {
@@ -1043,9 +1043,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 25,
+          "index": 40,
           "price": 91494,
-          "meanIndex": 24.29,
+          "meanIndex": 33.43,
           "meanPrice": 89113.51
         },
         {
@@ -1054,9 +1054,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 29,
+          "index": 40,
           "price": 90872.01,
-          "meanIndex": 31.57,
+          "meanIndex": 43.43,
           "meanPrice": 91667.26
         },
         {
@@ -1067,7 +1067,7 @@
           "days": 7,
           "index": 49,
           "price": 93633.53,
-          "meanIndex": 44.29,
+          "meanIndex": 48.14,
           "meanPrice": 94766.09
         },
         {
@@ -1076,9 +1076,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 25,
+          "index": 34,
           "price": 86561.94,
-          "meanIndex": 27.71,
+          "meanIndex": 36.57,
           "meanPrice": 89259.5
         },
         {
@@ -1087,9 +1087,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 14,
+          "index": 18,
           "price": 76895.53,
-          "meanIndex": 22,
+          "meanIndex": 30.14,
           "meanPrice": 84385.3
         },
         {
@@ -1098,9 +1098,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 7,
+          "index": 8,
           "price": 70279.33,
-          "meanIndex": 11.29,
+          "meanIndex": 11.14,
           "meanPrice": 71452.73
         },
         {
@@ -1109,9 +1109,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 8,
+          "index": 13,
           "price": 68792,
-          "meanIndex": 9.29,
+          "meanIndex": 9.71,
           "meanPrice": 68504.22
         },
         {
@@ -1120,9 +1120,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 9,
+          "index": 14,
           "price": 67617.98,
-          "meanIndex": 9,
+          "meanIndex": 12.57,
           "meanPrice": 67610.76
         },
         {
@@ -1131,9 +1131,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 14,
+          "index": 16,
           "price": 65769,
-          "meanIndex": 10.43,
+          "meanIndex": 14,
           "meanPrice": 66110.58
         },
         {
@@ -1142,9 +1142,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 12,
+          "index": 17,
           "price": 65970.56,
-          "meanIndex": 14,
+          "meanIndex": 19.14,
           "meanPrice": 68868.18
         },
         {
@@ -1153,9 +1153,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 15,
+          "index": 36,
           "price": 72830.01,
-          "meanIndex": 14.29,
+          "meanIndex": 28.14,
           "meanPrice": 70591.27
         },
         {
@@ -1164,9 +1164,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 10,
+          "index": 25,
           "price": 67844.94,
-          "meanIndex": 19,
+          "meanIndex": 34.14,
           "meanPrice": 71033.98
         },
         {
@@ -1175,9 +1175,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 9,
+          "index": 23,
           "price": 65956.94,
-          "meanIndex": 11,
+          "meanIndex": 28.29,
           "meanPrice": 68586.96
         },
         {
@@ -1186,9 +1186,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 12,
+          "index": 35,
           "price": 69005,
-          "meanIndex": 10.14,
+          "meanIndex": 29.71,
           "meanPrice": 67603.23
         },
         {
@@ -1197,9 +1197,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 16,
+          "index": 42,
           "price": 70755.35,
-          "meanIndex": 14.57,
+          "meanIndex": 44.43,
           "meanPrice": 71498.15
         },
         {
@@ -1208,9 +1208,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 27,
+          "index": 50,
           "price": 73823.14,
-          "meanIndex": 21.86,
+          "meanIndex": 55.29,
           "meanPrice": 75040.34
         },
         {
@@ -1219,9 +1219,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 33,
+          "index": 46,
           "price": 78673.83,
-          "meanIndex": 34.71,
+          "meanIndex": 52.29,
           "meanPrice": 77498.52
         },
         {
@@ -1230,9 +1230,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 47,
+          "index": 45,
           "price": 78558.89,
-          "meanIndex": 35.29,
+          "meanIndex": 42.57,
           "meanPrice": 77316.62
         },
         {
@@ -1241,9 +1241,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 47,
+          "index": 52,
           "price": 82199.99,
-          "meanIndex": 43.71,
+          "meanIndex": 49.14,
           "meanPrice": 80749.76
         },
         {
@@ -1252,9 +1252,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 27,
+          "index": 40,
           "price": 77407.59,
-          "meanIndex": 39.14,
+          "meanIndex": 46.57,
           "meanPrice": 79593
         },
         {
@@ -1263,9 +1263,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 25,
+          "index": 39,
           "price": 76975.99,
-          "meanIndex": 27.14,
+          "meanIndex": 38.43,
           "meanPrice": 76829.28
         },
         {
@@ -1274,9 +1274,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 28,
+          "index": 35,
           "price": 73575.17,
-          "meanIndex": 26.43,
+          "meanIndex": 35.14,
           "meanPrice": 74516.62
         },
         {
@@ -1285,9 +1285,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 12,
+          "index": 15,
           "price": 63302.73,
-          "meanIndex": 15.86,
+          "meanIndex": 20.43,
           "meanPrice": 64429.14
         },
         {
@@ -1296,9 +1296,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 18,
+          "index": 23,
           "price": 65706.62,
-          "meanIndex": 11.71,
+          "meanIndex": 17.14,
           "meanPrice": 63348.1
         },
         {
@@ -1307,9 +1307,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 23,
+          "index": 21,
           "price": 63235.63,
-          "meanIndex": 20,
+          "meanIndex": 22,
           "meanPrice": 64307.47
         },
         {
@@ -1318,9 +1318,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 18,
+          "index": 16,
           "price": 59474.01,
-          "meanIndex": 16.86,
+          "meanIndex": 17.57,
           "meanPrice": 60956.23
         },
         {
@@ -1329,9 +1329,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 23,
+          "index": 28,
           "price": 63580.44,
-          "meanIndex": 17.57,
+          "meanIndex": 21.57,
           "meanPrice": 61331.32
         },
         {
@@ -1340,9 +1340,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 26,
+          "index": 31,
           "price": 63740.32,
-          "meanIndex": 24,
+          "meanIndex": 29.14,
           "meanPrice": 63482.84
         },
         {
@@ -1351,9 +1351,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 28,
+          "index": 35,
           "price": 64681.78,
-          "meanIndex": 25.71,
+          "meanIndex": 33.43,
           "meanPrice": 64158.99
         },
         {
@@ -1362,9 +1362,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 26,
+          "index": 39,
           "price": 65341.07,
-          "meanIndex": 28.43,
+          "meanIndex": 37.71,
           "meanPrice": 65226.72
         },
         {
@@ -1373,9 +1373,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 27,
+          "index": 35,
           "price": 63499.49,
-          "meanIndex": 27.86,
+          "meanIndex": 34.86,
           "meanPrice": 63607.03
         },
         {
@@ -1384,9 +1384,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 31,
+          "index": 39,
           "price": 64848.69,
-          "meanIndex": 27.86,
+          "meanIndex": 38.14,
           "meanPrice": 64433.77
         },
         {
@@ -1395,9 +1395,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 34,
+          "index": 36,
           "price": 62836.66,
-          "meanIndex": 30.29,
+          "meanIndex": 36.57,
           "meanPrice": 63301.61
         },
         {
@@ -1406,9 +1406,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 66,
+          "index": 78,
           "price": 77729.36,
-          "meanIndex": 55.57,
+          "meanIndex": 61.14,
           "meanPrice": 72083.82
         },
         {
@@ -1417,9 +1417,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 69,
+          "index": 75,
           "price": 77665.14,
-          "meanIndex": 70.43,
+          "meanIndex": 79.29,
           "meanPrice": 78649.74
         },
         {
@@ -1428,9 +1428,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 73,
+          "index": 75,
           "price": 80339.13,
-          "meanIndex": 68.43,
+          "meanIndex": 74.71,
           "meanPrice": 79196.94
         },
         {
@@ -1439,9 +1439,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 61,
+          "index": 66,
           "price": 76799.85,
-          "meanIndex": 65,
+          "meanIndex": 69.29,
           "meanPrice": 77661.55
         },
         {
@@ -1450,9 +1450,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 71,
+          "index": 72,
           "price": 81159.64,
-          "meanIndex": 60.71,
+          "meanIndex": 68.29,
           "meanPrice": 78503.07
         },
         {
@@ -1461,9 +1461,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 70,
+          "index": 72,
           "price": 84462.14,
-          "meanIndex": 72.14,
+          "meanIndex": 74.57,
           "meanPrice": 84932.67
         },
         {
@@ -1472,9 +1472,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 65,
+          "index": 70,
           "price": 86507.11,
-          "meanIndex": 70.86,
+          "meanIndex": 68.29,
           "meanPrice": 84464.89
         },
         {
@@ -1483,9 +1483,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 61,
+          "index": 58,
           "price": 83678.29,
-          "meanIndex": 66,
+          "meanIndex": 60.29,
           "meanPrice": 83627.2
         },
         {
@@ -1494,9 +1494,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 53,
+          "index": 49,
           "price": 82006.85,
-          "meanIndex": 58.86,
+          "meanIndex": 50.86,
           "meanPrice": 81918.19
         },
         {
@@ -1505,9 +1505,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 54,
+          "index": 43,
           "price": 80053.16,
-          "meanIndex": 57.14,
+          "meanIndex": 48.29,
           "meanPrice": 81715.52
         },
         {
@@ -1516,9 +1516,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 34,
+          "index": 36,
           "price": 78230.55,
-          "meanIndex": 42,
+          "meanIndex": 40,
           "meanPrice": 78953.27
         },
         {
@@ -1527,9 +1527,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 28,
+          "index": 29,
           "price": 74754.08,
-          "meanIndex": 32.57,
+          "meanIndex": 33.43,
           "meanPrice": 76663.9
         },
         {
@@ -1538,9 +1538,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 10,
+          "index": 13,
           "price": 65315.35,
-          "meanIndex": 23,
+          "meanIndex": 21.14,
           "meanPrice": 70275.05
         },
         {
@@ -1549,9 +1549,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 11,
+          "index": 8,
           "price": 61163.01,
-          "meanIndex": 11.14,
+          "meanIndex": 10.29,
           "meanPrice": 62092.7
         },
         {
@@ -1560,9 +1560,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 11,
+          "index": 9,
           "price": 59938.8,
-          "meanIndex": 11.29,
+          "meanIndex": 9.14,
           "meanPrice": 60131.87
         },
         {
@@ -1571,9 +1571,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 8,
+          "index": 3,
           "price": 46390.51,
-          "meanIndex": 11.29,
+          "meanIndex": 6.43,
           "meanPrice": 52230.92
         },
         {
@@ -1582,9 +1582,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 7,
+          "index": 5,
           "price": 47568.4,
-          "meanIndex": 6,
+          "meanIndex": 4.14,
           "meanPrice": 47730.73
         },
         {
@@ -1593,9 +1593,9 @@
           "partial": false,
           "count": 7,
           "days": 7,
-          "index": 13,
+          "index": 8,
           "price": 46402.85,
-          "meanIndex": 8.57,
+          "meanIndex": 5.86,
           "meanPrice": 45405.48
         },
         {
@@ -1604,9 +1604,9 @@
           "partial": true,
           "count": 6,
           "days": 6,
-          "index": 15,
+          "index": 12,
           "price": 49303.86,
-          "meanIndex": 13.17,
+          "meanIndex": 10,
           "meanPrice": 48055.62
         }
       ]
@@ -1620,9 +1620,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 67,
+          "index": 68,
           "price": 42288.06,
-          "meanIndex": 71.13,
+          "meanIndex": 74.45,
           "meanPrice": 42549.02
         },
         {
@@ -1631,9 +1631,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 60,
+          "index": 57,
           "price": 42548.08,
-          "meanIndex": 61.77,
+          "meanIndex": 62.1,
           "meanPrice": 42919.67
         },
         {
@@ -1642,9 +1642,9 @@
           "partial": false,
           "count": 29,
           "days": 29,
-          "index": 80,
+          "index": 86,
           "price": 61179.03,
-          "meanIndex": 71.17,
+          "meanIndex": 68.34,
           "meanPrice": 49877.94
         },
         {
@@ -1653,9 +1653,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 75,
+          "index": 80,
           "price": 71288.9,
-          "meanIndex": 79.65,
+          "meanIndex": 84.35,
           "meanPrice": 67699.08
         },
         {
@@ -1664,9 +1664,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 67,
+          "index": 58,
           "price": 60622.1,
-          "meanIndex": 71.83,
+          "meanIndex": 66.7,
           "meanPrice": 65890.5
         },
         {
@@ -1675,9 +1675,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 73,
+          "index": 62,
           "price": 67472.41,
-          "meanIndex": 67,
+          "meanIndex": 58.61,
           "meanPrice": 65263.28
         },
         {
@@ -1686,9 +1686,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 47,
+          "index": 45,
           "price": 62668.26,
-          "meanIndex": 63.53,
+          "meanIndex": 54.8,
           "meanPrice": 65895.81
         },
         {
@@ -1697,9 +1697,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 61,
+          "index": 60,
           "price": 64609.62,
-          "meanIndex": 52.35,
+          "meanIndex": 51.61,
           "meanPrice": 62799.48
         },
         {
@@ -1708,9 +1708,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 29,
+          "index": 46,
           "price": 58968.37,
-          "meanIndex": 35.13,
+          "meanIndex": 48.35,
           "meanPrice": 59912.56
         },
         {
@@ -1719,21 +1719,21 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 61,
+          "index": 56,
           "price": 63301.25,
-          "meanIndex": 41.87,
+          "meanIndex": 43.13,
           "meanPrice": 60358.72
         },
         {
           "start": "2024-10-01",
           "end": "2024-10-31",
           "partial": false,
-          "count": 30,
+          "count": 31,
           "days": 31,
-          "index": 77,
+          "index": 66,
           "price": 70197.83,
-          "meanIndex": 59.6,
-          "meanPrice": 65531.67
+          "meanIndex": 50.35,
+          "meanPrice": 65579.44
         },
         {
           "start": "2024-11-01",
@@ -1741,9 +1741,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 84,
+          "index": 83,
           "price": 96465.42,
-          "meanIndex": 80,
+          "meanIndex": 76.97,
           "meanPrice": 86579.14
         },
         {
@@ -1752,9 +1752,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 64,
+          "index": 48,
           "price": 93354.22,
-          "meanIndex": 76.32,
+          "meanIndex": 70.42,
           "meanPrice": 98238.38
         },
         {
@@ -1763,9 +1763,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 76,
+          "index": 54,
           "price": 102411.26,
-          "meanIndex": 71.68,
+          "meanIndex": 55.74,
           "meanPrice": 100004.67
         },
         {
@@ -1774,9 +1774,9 @@
           "partial": false,
           "count": 28,
           "days": 28,
-          "index": 16,
+          "index": 21,
           "price": 84297.73,
-          "meanIndex": 45.89,
+          "meanIndex": 37,
           "meanPrice": 95274.38
         },
         {
@@ -1785,9 +1785,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 34,
+          "index": 24,
           "price": 82534.32,
-          "meanIndex": 32.52,
+          "meanIndex": 25.71,
           "meanPrice": 85088.93
         },
         {
@@ -1796,9 +1796,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 56,
+          "index": 52,
           "price": 94182.54,
-          "meanIndex": 40.63,
+          "meanIndex": 33.97,
           "meanPrice": 86461.44
         },
         {
@@ -1807,9 +1807,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 50,
+          "index": 55,
           "price": 104645.87,
-          "meanIndex": 68.19,
+          "meanIndex": 64.68,
           "meanPrice": 103658.86
         },
         {
@@ -1818,9 +1818,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 66,
+          "index": 52,
           "price": 107173.21,
-          "meanIndex": 60.7,
+          "meanIndex": 51.67,
           "meanPrice": 105829.08
         },
         {
@@ -1829,9 +1829,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 72,
+          "index": 62,
           "price": 115761.13,
-          "meanIndex": 71.35,
+          "meanIndex": 62.19,
           "meanPrice": 115375.06
         },
         {
@@ -1840,9 +1840,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 48,
+          "index": 40,
           "price": 108247.95,
-          "meanIndex": 57.84,
+          "meanIndex": 52.94,
           "meanPrice": 114839.4
         },
         {
@@ -1851,9 +1851,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 50,
+          "index": 43,
           "price": 114067.71,
-          "meanIndex": 48.03,
+          "meanIndex": 43.9,
           "meanPrice": 113173.34
         },
         {
@@ -1862,9 +1862,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 29,
+          "index": 31,
           "price": 109555.27,
-          "meanIndex": 43.74,
+          "meanIndex": 40.71,
           "meanPrice": 114065.78
         },
         {
@@ -1873,9 +1873,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 28,
+          "index": 20,
           "price": 90369.51,
-          "meanIndex": 20.83,
+          "meanIndex": 20.87,
           "meanPrice": 96252.19
         },
         {
@@ -1884,9 +1884,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 21,
+          "index": 32,
           "price": 87497.94,
-          "meanIndex": 22.23,
+          "meanIndex": 25.81,
           "meanPrice": 88920.4
         },
         {
@@ -1895,9 +1895,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 20,
+          "index": 26,
           "price": 78648,
-          "meanIndex": 31.19,
+          "meanIndex": 39.77,
           "meanPrice": 90465.8
         },
         {
@@ -1906,9 +1906,9 @@
           "partial": false,
           "count": 28,
           "days": 28,
-          "index": 11,
+          "index": 14,
           "price": 66967.85,
-          "meanIndex": 10,
+          "meanIndex": 11.93,
           "meanPrice": 68816.95
         },
         {
@@ -1917,9 +1917,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 11,
+          "index": 30,
           "price": 68221.85,
-          "meanIndex": 14.23,
+          "meanIndex": 27.06,
           "meanPrice": 69493.25
         },
         {
@@ -1928,9 +1928,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 29,
+          "index": 40,
           "price": 76305.78,
-          "meanIndex": 22.83,
+          "meanIndex": 46,
           "meanPrice": 73742.12
         },
         {
@@ -1939,9 +1939,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 28,
+          "index": 35,
           "price": 73575.17,
-          "meanIndex": 34.42,
+          "meanIndex": 42.58,
           "meanPrice": 77977.29
         },
         {
@@ -1950,9 +1950,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 15,
+          "index": 16,
           "price": 58523.93,
-          "meanIndex": 15.93,
+          "meanIndex": 19.1,
           "meanPrice": 62999.11
         },
         {
@@ -1961,9 +1961,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 25,
+          "index": 34,
           "price": 62825.9,
-          "meanIndex": 25.29,
+          "meanIndex": 32.16,
           "meanPrice": 63861.23
         },
         {
@@ -1972,9 +1972,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 62,
+          "index": 75,
           "price": 78562.74,
-          "meanIndex": 45.32,
+          "meanIndex": 53.16,
           "meanPrice": 69487.39
         },
         {
@@ -1983,9 +1983,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 71,
+          "index": 67,
           "price": 83556.14,
-          "meanIndex": 67.33,
+          "meanIndex": 71.27,
           "meanPrice": 80471.61
         },
         {
@@ -1994,9 +1994,9 @@
           "partial": false,
           "count": 31,
           "days": 31,
-          "index": 30,
+          "index": 36,
           "price": 77423.98,
-          "meanIndex": 58.45,
+          "meanIndex": 52.68,
           "meanPrice": 82124.89
         },
         {
@@ -2005,9 +2005,9 @@
           "partial": false,
           "count": 30,
           "days": 30,
-          "index": 19,
+          "index": 10,
           "price": 59539.5,
-          "meanIndex": 19.97,
+          "meanIndex": 18.8,
           "meanPrice": 67397.16
         },
         {
@@ -2016,9 +2016,9 @@
           "partial": true,
           "count": 26,
           "days": 26,
-          "index": 15,
+          "index": 12,
           "price": 49303.86,
-          "meanIndex": 9.27,
+          "meanIndex": 6.35,
           "meanPrice": 47937.08
         }
       ]
@@ -2032,9 +2032,9 @@
           "partial": false,
           "count": 92,
           "days": 92,
-          "index": 67,
+          "index": 68,
           "price": 42288.06,
-          "meanIndex": 64.78,
+          "meanIndex": 66.33,
           "meanPrice": 36298.05
         },
         {
@@ -2043,9 +2043,9 @@
           "partial": false,
           "count": 91,
           "days": 91,
-          "index": 75,
+          "index": 80,
           "price": 71288.9,
-          "meanIndex": 70.86,
+          "meanIndex": 71.67,
           "meanPrice": 53578.48
         },
         {
@@ -2054,9 +2054,9 @@
           "partial": false,
           "count": 91,
           "days": 91,
-          "index": 47,
+          "index": 45,
           "price": 62668.26,
-          "meanIndex": 67.45,
+          "meanIndex": 60.02,
           "meanPrice": 65678.58
         },
         {
@@ -2065,21 +2065,21 @@
           "partial": false,
           "count": 92,
           "days": 92,
-          "index": 61,
+          "index": 56,
           "price": 63301.25,
-          "meanIndex": 43.13,
+          "meanIndex": 47.75,
           "meanPrice": 61030.81
         },
         {
           "start": "2024-10-01",
           "end": "2024-12-31",
           "partial": false,
-          "count": 91,
+          "count": 92,
           "days": 92,
-          "index": 64,
+          "index": 48,
           "price": 93354.22,
-          "meanIndex": 72.02,
-          "meanPrice": 83612.24
+          "meanIndex": 65.79,
+          "meanPrice": 83431.81
         },
         {
           "start": "2025-01-01",
@@ -2087,9 +2087,9 @@
           "partial": false,
           "count": 90,
           "days": 90,
-          "index": 34,
+          "index": 24,
           "price": 82534.32,
-          "meanIndex": 50.17,
+          "meanIndex": 39.57,
           "meanPrice": 93395.38
         },
         {
@@ -2098,9 +2098,9 @@
           "partial": false,
           "count": 91,
           "days": 91,
-          "index": 66,
+          "index": 52,
           "price": 107173.21,
-          "meanIndex": 56.64,
+          "meanIndex": 50.26,
           "meanPrice": 98704.84
         },
         {
@@ -2109,9 +2109,9 @@
           "partial": false,
           "count": 92,
           "days": 92,
-          "index": 50,
+          "index": 43,
           "price": 114067.71,
-          "meanIndex": 59.2,
+          "meanIndex": 53.11,
           "meanPrice": 114476.61
         },
         {
@@ -2120,9 +2120,9 @@
           "partial": false,
           "count": 92,
           "days": 92,
-          "index": 21,
+          "index": 32,
           "price": 87497.94,
-          "meanIndex": 29.02,
+          "meanIndex": 29.22,
           "meanPrice": 99784.1
         },
         {
@@ -2131,9 +2131,9 @@
           "partial": false,
           "count": 90,
           "days": 90,
-          "index": 11,
+          "index": 30,
           "price": 68221.85,
-          "meanIndex": 18.76,
+          "meanIndex": 26.73,
           "meanPrice": 76506.72
         },
         {
@@ -2142,9 +2142,9 @@
           "partial": false,
           "count": 91,
           "days": 91,
-          "index": 15,
+          "index": 16,
           "price": 58523.93,
-          "meanIndex": 24.51,
+          "meanIndex": 35.97,
           "meanPrice": 71643.22
         },
         {
@@ -2153,9 +2153,9 @@
           "partial": false,
           "count": 92,
           "days": 92,
-          "index": 71,
+          "index": 67,
           "price": 83556.14,
-          "meanIndex": 45.75,
+          "meanIndex": 51.99,
           "meanPrice": 71173.43
         },
         {
@@ -2164,9 +2164,9 @@
           "partial": true,
           "count": 87,
           "days": 87,
-          "index": 15,
+          "index": 12,
           "price": 49303.86,
-          "meanIndex": 30.48,
+          "meanIndex": 27.15,
           "meanPrice": 66829.32
         }
       ]

@@ -13,8 +13,8 @@ if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8')).asOf > end)
 // Only retain the four capped series. Source days outside the daily window stay in memory.
 fs.writeFileSync(file + '.tmp', JSON.stringify(data, null, 2) + '\n');
 fs.renameSync(file + '.tmp', file);
-const summary = ['BTC-USD · ' + end + ' UTC', ...Object.entries(data.series).map(
+const summary = [data.indexSource + ' · BTC-USD · ' + end + ' UTC', ...Object.entries(data.series).map(
   ([freq, s]) => '- ' + freq + ': ' + s.periods.length + ' (' + s.cutoff + ' … ' + end + ')'
-), 'Missing index dates: ' + (data.missingIndex.join(', ') || 'none')].join('\n');
+), 'Paired daily observations: ' + scores.size].join('\n');
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');

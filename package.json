@@ -2,7 +2,7 @@
   "name": "btc-fear-greed",
   "private": true,
   "type": "module",
-  "description": "BTC 恐慌与贪婪指数与美元收盘价",
+  "description": "CoinMarketCap 加密市场恐慌与贪婪指数与 BTC 美元收盘价",
   "engines": { "node": ">=22" },
   "scripts": {
     "refresh": "node scripts/refresh.mjs && npm run build",

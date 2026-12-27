@@ -29,10 +29,24 @@ function put(map, timestamp, value, start, end) {
 
 export async function getScores(end, read = getJSON) {
   const scores = new Map();
-  const response = await read('https://api.alternative.me/fng/?limit=0');
-  if (response.metadata?.error || !Array.isArray(response.data)) throw Error('Bad Alternative.me response');
   const start = firstRequired(end);
-  for (const r of response.data) put(scores, r.timestamp, r.value, start, end);
+  const stop = Date.parse(shift(end, 1)) / 1000;
+  const query = new URLSearchParams({
+    start: String(Date.parse(start) / 1000),
+    end: String(stop)
+  });
+  const response = await read('https://api.coinmarketcap.com/data-api/v3/fear-greed/chart?' + query);
+  const points = response?.data?.dataList;
+  if (String(response?.status?.error_code) !== '0' || !Array.isArray(points) || !points.length)
+    throw Error('Bad CoinMarketCap response: ' + (response?.status?.error_message || 'no daily scores'));
+  // CMC appends a live point to the historical series. Only use completed UTC dates.
+  // The chart's btcPrice is a separate quote, not the Coinbase daily close.
+  for (const point of points) {
+    if (Number(point.timestamp) >= stop) continue;
+    if (!Number.isInteger(point.score) || point.score < 0 || point.score > 100)
+      throw Error('Bad CoinMarketCap score at ' + point.timestamp);
+    put(scores, point.timestamp, point.score, start, end);
+  }
   return scores;
 }
 

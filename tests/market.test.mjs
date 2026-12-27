@@ -59,21 +59,26 @@ test('filter by end date inclusively, preserve full first period for averaging',
   assert.throws(() => validate(d), /coverage/);
 });
 
-test('known missing score excludes the same price from both monthly and quarterly means', () => {
+test('complete CMC history includes October 26 in monthly and quarterly averages', () => {
   const end = '2026-02-28';
   const {scores,prices} = fixture(end);
-  scores.delete('2024-10-26');
+  scores.set('2024-10-26',50);
   prices.set('2024-10-26',100000);
   const d = dataset(end,scores,prices);
   validate(d);
+  assert.equal(d.indexSource,'CoinMarketCap');
+  assert.equal(d.priceSource,'Coinbase Exchange');
+  assert.deepEqual(d.missingIndex,[]);
   for (const freq of ['month','quarter']) {
     const p = d.series[freq].periods.find(p => p.start === '2024-10-01');
-    assert.equal(p.count, p.days-1);
-    assert.equal(p.meanIndex,40);
-    assert.equal(p.meanPrice,50000);
+    assert.equal(p.count, p.days);
+    assert.equal(p.meanIndex,freq === 'month' ? 40.32 : 40.11);
+    assert.equal(p.meanPrice,freq === 'month' ? 51612.90 : 50543.48);
   }
-  const short = d.series.day.periods[0];
-  assert.equal(short.start,'2025-11-28');
+  scores.delete('2024-10-26');
+  assert.throws(() => dataset(end,scores,prices), /2024-10-26/);
+  assert.throws(() => validate({...d,indexSource:undefined}), /data sources/);
+  assert.throws(() => validate({...d,missingIndex:['2024-10-26']}), /Incomplete/);
 });
 
 test('missing closes, unexpected gaps, and out-of-range values block publication', () => {
@@ -106,13 +111,35 @@ test('Coinbase paging handles reversed candles, extra dates, and current unclose
   assert.equal(prices.size,(Date.parse(end)-Date.parse(firstRequired(end)))/86400000+1);
 });
 
-test('Alternative.me uses UTC seconds and rejects duplicate or empty observations', async () => {
+const chart = points => ({status:{error_code:'0'},data:{dataList:points}});
+
+test('CoinMarketCap requests the full window, uses score and excludes its live point', async () => {
   const end = '2025-05-01';
-  const row = {timestamp:String(Date.parse(end)/1000),value:'0'};
-  const scores = await getScores(end, async () => ({data:[row,{...row,timestamp:+row.timestamp+86400}]}));
-  assert.deepEqual([...scores],[[end,0]]);
-  await assert.rejects(getScores(end,async () => ({data:[row,row]})),/Duplicate/);
-  await assert.rejects(getScores(end,async () => ({data:[{...row,value:''}]})),/Bad value/);
+  const start = Date.parse('2022-04-01')/1000, last = Date.parse(end)/1000;
+  const scores = await getScores(end, async url => {
+    const u = new URL(url);
+    assert.equal(u.origin+u.pathname,'https://api.coinmarketcap.com/data-api/v3/fear-greed/chart');
+    assert.equal(u.searchParams.get('start'),String(start));
+    assert.equal(u.searchParams.get('end'),String(last+86400));
+    return chart([
+      {timestamp:String(start-86400),score:54},
+      {timestamp:String(start),score:100},
+      {timestamp:String(last),score:0,btcPrice:'12345.99'},
+      {timestamp:String(last+86400+675),score:42}
+    ]);
+  });
+  assert.deepEqual([...scores],[['2022-04-01',100],[end,0]]);
+});
+
+test('CoinMarketCap error responses, invalid scores and ambiguous days fail closed', async () => {
+  const end = '2025-05-01';
+  const row = {timestamp:String(Date.parse(end)/1000),score:35};
+  await assert.rejects(getScores(end,async () => ({...chart([row]),status:{error_code:'400'}})),/CoinMarketCap response/);
+  await assert.rejects(getScores(end,async () => chart([])),/CoinMarketCap response/);
+  await assert.rejects(getScores(end,async () => chart([row,row])),/Duplicate/);
+  await assert.rejects(getScores(end,async () => chart([{...row,timestamp:+row.timestamp+60}])),/midnight/);
+  for (const score of [null,undefined,'',true,-1,101,12.3])
+    await assert.rejects(getScores(end,async () => chart([{...row,score}])),/CoinMarketCap score/);
 });
 
 test('published JSON contains only capped periods and matches the offline copy', () => {
