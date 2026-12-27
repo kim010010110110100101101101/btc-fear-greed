@@ -1,0 +1,65 @@
+name: Refresh BTC data and publish Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 08:35 and 12:35 Asia/Shanghai, including weekends.
+    - cron: '35 0,4 * * *'
+
+concurrency:
+  group: btc-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Fetch completed UTC days and build
+        if: github.event_name != 'push'
+        run: npm run refresh
+      - name: Build from committed snapshot
+        if: github.event_name == 'push'
+        run: npm run build
+      - name: Verify windows, alignment and offline copy
+        run: npm test
+      - name: Save changed series
+        if: github.event_name != 'push'
+        run: |
+          git add docs/data/index.json BTC恐慌与贪婪指数_展示页.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "data: update BTC-USD and Fear & Greed through $(date -u -d yesterday +%F)"
+            git push
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v5

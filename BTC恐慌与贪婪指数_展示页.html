@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="对照比特币恐慌与贪婪指数和 BTC/USD 收盘价，按日、周、月、季度查看历史走势并导出明细。">
+  <title>BTC 恐慌与贪婪指数 · BTC 市场观察</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23f7931a' cx='16' cy='16' r='16'/%3E%3Ctext x='8' y='23' fill='white' font-size='21' font-weight='bold'%3E₿%3C/text%3E%3C/svg%3E">
+  <style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: light; --ink:#16263e; --muted:#63748b; --accent:#2166db;
+  --line:#e3e9f1; --blue:#2365e5; --orange:#ef9015;
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f5f7fb; font-variant-numeric:tabular-nums;
+}
+body,h1,h2,dl,dd { margin:0 }
+html { scroll-padding-top:88px }
+[hidden] { display:none !important }
+a { color:inherit; text-decoration:none }
+a:hover,dd a { color:var(--accent) }
+button { color:inherit; background:none; border:none; font:inherit; padding:0; cursor:pointer }
+button:disabled { opacity:.42; cursor:default }
+button:focus-visible,a:focus-visible,.plot:focus-visible { outline:3px solid #81b1fc; outline-offset:3px }
+.wrap { max-width:1248px; margin:auto; width:92% }
+header { position:sticky; top:0; z-index:10; background:white; border-bottom:1px solid var(--line) }
+.top,.row,.brand,nav,.updated,.heading,.switch,.options,.reading,.stat,.outline,.range,footer { display:flex; align-items:center }
+.top { height:70px }
+.brand { font-size:20px; font-weight:750; gap:10px; letter-spacing:-.6px }
+.brand svg { width:34px }
+nav { align-self:stretch; margin-left:6%; gap:36px; color:#4e6078 }
+nav a { display:grid; place-items:center; position:relative; font-weight:550; align-self:stretch }
+.current { color:var(--accent); font-weight:650 }
+.current:after { content:""; height:3px; position:absolute; inset:auto 0 -1px; background:var(--accent); border-radius:4px }
+.updated { margin-left:auto; gap:5px; font-size:13px; color:var(--muted) }
+.updated i { border-radius:100%; width:7px; height:7px; background:#13b284; box-shadow:0 0 0 4px #ecfaf5; margin-right:6px }
+.updated.stale i { background:#e18618; box-shadow:0 0 0 4px #fff5e5 }
+.github { margin-left:24px; border-left:1px solid var(--line); padding-left:24px }
+.github svg { width:23px; height:23px; display:block }
+.heading { margin:28px 0 20px; justify-content:space-between; flex-wrap:wrap; gap:13px }
+h1 { font-size:28px; letter-spacing:-.8px; line-height:1.45 }
+h2 { font-size:19px; letter-spacing:-.35px }
+#notice { margin-top:18px; background:#fff1dc; color:#894f13; padding:10px 15px; border-radius:8px }
+.options { gap:14px }
+.switch { background:#e9eef6; border-radius:10px; padding:4px; gap:2px }
+.switch button { font-weight:550; color:#52657f; min-width:60px; line-height:32px; border-radius:7px; transition:background .15s }
+.switch button:hover { background:#ffffff99 }
+.switch button[aria-pressed=true] { background:var(--accent); color:white; box-shadow:0 2px 5px #17479628 }
+#mode button { font-size:13px; min-width:68px }
+#mode button[aria-pressed=true],.types button[aria-pressed=true] { background:#fff; color:var(--accent); box-shadow:0 1px 4px #1227481a }
+.panel { padding:22px 26px; border:1px solid var(--line); background:white; box-shadow:0 3px 10px #25447d04; border-radius:16px }
+main>.panel { margin-top:18px }
+.cards { display:grid; grid-template-columns:1fr 1fr 1.07fr; gap:18px }
+.stat { justify-content:space-between; gap:8px }
+.cards h2 { font-size:14px; font-weight:550; color:#53657e; letter-spacing:0 }
+.stat>div { flex-shrink:0 }
+.stat svg { min-width:0 }
+small { font-size:12px; color:#78889c; margin-left:4px }
+.reading { gap:10px; min-height:56px }
+.reading strong { font-size:36px; line-height:1.25; letter-spacing:-1.25px }
+#price { font-size:clamp(25px,2.4vw,32px) }
+.tag { font-size:12px; font-weight:600; color:var(--color); background:var(--tint); display:inline-block; border-radius:6px; padding:3px 9px; white-space:nowrap }
+.comparison { font-size:13px; color:var(--muted) }
+.comparison b { font-weight:600; padding-left:7px }
+.pos { color:#00896b }
+.neg { color:#d54742 }
+#spark,#gauge { width:40%; max-width:147px; margin-top:8px }
+#spark { width:38% }
+.row { gap:12px }
+.subtle,.range,.pager,.footnote { font-size:13px; color:var(--muted) }
+#sample,.types,#download,#prev,#hint { margin-left:auto }
+#bar { height:12px; display:flex; gap:3px; margin:14px 0 12px; border-radius:4px; overflow:hidden }
+#bar i { min-width:4px }
+#keys { display:flex; justify-content:space-between; text-align:center; color:var(--muted); line-height:1.5; font-size:12px }
+#keys i { display:inline-block; width:7px; height:7px; background:var(--swatch); border-radius:50%; margin:0 5px 1px 0 }
+#keys b { display:block; font-size:15px; color:var(--ink); font-weight:600 }
+.chartPanel { padding-bottom:15px }
+.titleRow { gap:16px; flex-wrap:wrap }
+.range { gap:12px }
+#window { background:#eff5ff; color:#2864bc; font-size:12px; border-radius:6px; padding:3px 8px }
+.types { background:#eff3f9; padding:3px; border-radius:9px }
+.types button { display:grid; place-items:center; min-width:36px; height:28px; border-radius:6px }
+.types svg,.outline svg { fill:none; stroke:currentColor; stroke-width:1.8; width:18px; stroke-linecap:round; stroke-linejoin:round }
+.legend { margin:12px 0 8px; gap:24px; font-size:13px }
+.legend button { display:flex; gap:7px; align-items:center }
+.legend button span { color:var(--muted); font-size:12px }
+.legend button[aria-pressed=false] { opacity:.5; text-decoration:line-through }
+.legend i { display:block; width:21px; height:3px; border-radius:2px; color:var(--blue); background:currentColor; position:relative }
+#showPrice i { color:var(--orange) }
+.legend i:before { position:absolute; content:""; width:7px; height:7px; border-radius:50%; left:7px; top:-2px; background:currentColor }
+.plot { position:relative; height:clamp(285px,35vh,390px); touch-action:pan-y; cursor:crosshair; outline-offset:1px; user-select:none }
+#chart { display:block; overflow:visible; font-size:12px; color:#697b93 }
+#tooltip { min-width:195px; background:#13253df5; color:white; font-size:13px; padding:12px 15px; position:absolute; border-radius:10px; box-shadow:0 4px 16px #16345920; pointer-events:none }
+#tooltip div { display:flex; justify-content:space-between; gap:16px; margin-top:6px }
+#tooltip span { color:#cbd9eb; font-size:12px }
+.footnote { margin-top:7px; padding-top:13px; border-top:1px solid #edf1f6; font-size:12px }
+.footnote a:hover { text-decoration:underline }
+.outline { gap:6px; justify-content:center; padding:6px 12px; border:1px solid #dce3ed; border-radius:8px; color:#41546c; font-size:13px }
+.outline:not(:disabled):hover { background:#f3f8ff; color:var(--accent) }
+.outline svg { width:16px }
+.scroll { overflow:auto; margin:18px -26px 14px }
+table { width:100%; border-collapse:collapse; white-space:nowrap; text-align:right }
+th,td { padding:12px 14px; border-bottom:1px solid #edf1f6 }
+th { background:#f6f8fc; font-size:13px; font-weight:500; color:#65748b }
+th:first-child,td:first-child { text-align:left; padding-left:26px }
+th:last-child,td:last-child { padding-right:26px }
+th:nth-child(2),td:nth-child(2) { text-align:center }
+td button { color:#295287 }
+td button:hover { text-decoration:underline }
+td small { background:#eff5ff; padding:2px 4px; border-radius:5px; color:#2764bc }
+td.incomplete { color:#aa5605 }
+tbody tr:hover,tbody tr.selected { background:#f5f9ff }
+.pager { gap:15px }
+.pager button { padding:4px 10px }
+dl { display:grid; grid-template-columns:auto 1fr; gap:16px 28px; margin-top:18px; line-height:1.8; color:#52657e }
+dt { color:#233d5e; font-weight:600 }
+footer.wrap { padding:24px 0 36px; font-size:12px; color:var(--muted); justify-content:space-between }
+@media(max-width:1100px) {
+  .wrap { width:94% }
+  .cards { gap:12px }
+  .cards .panel { padding:18px }
+  .github { padding-left:16px; margin-left:16px }
+  nav { margin-left:4%; gap:22px }
+  .reading { gap:6px }
+  .reading strong { font-size:31px }
+  #keys { font-size:11px }
+  #keys i { margin-right:3px }
+}
+@media(max-width:940px) {
+  .cards { grid-template-columns:1fr 1fr }
+  .distribution { grid-column:1/-1 }
+  .cards .distribution { padding:14px 18px }
+  #keys div { display:flex; align-items:center; gap:5px }
+  #keys b { font-size:13px }
+  #bar { height:9px; margin:8px 0 }
+  #keys { font-size:12px }
+  .updated span { display:none }
+  .brand { font-size:18px }
+  .brand svg { width:30px }
+  .heading { margin:20px 0 16px }
+  h1 { font-size:24px }
+  .switch:not(.types) button { min-width:48px }
+  #mode button { padding:0 8px }
+}
+@media(max-width:760px) {
+  html { scroll-padding-top:110px }
+  .wrap { width:92% }
+  .top { height:93px; flex-wrap:wrap; padding-top:10px; align-content:space-between }
+  nav { order:5; width:100%; margin:0; height:41px; gap:28px }
+  .heading { margin-top:19px; gap:12px }
+  .updated { font-size:11px; gap:3px }
+  .updated i { width:6px; height:6px; margin-right:3px }
+  .github { margin-left:12px; padding-left:12px }
+  .github svg { width:20px; height:20px }
+  .brand { font-size:17px; gap:7px }
+  .brand svg { width:27px }
+  h1 { font-size:22px }
+  .options { gap:6px }
+  .switch:not(.types) button { min-width:40px; line-height:28px }
+  #mode button { padding:0 6px; font-size:12px }
+  .cards,.row { gap:10px }
+  .cards .stat { align-items:start; position:relative; padding:14px 13px; display:block }
+  .stat h2 { font-size:13px }
+  .stat h2 small { display:none }
+  .reading { min-height:42px; gap:6px }
+  .reading strong { font-size:27px }
+  #price { font-size:23px }
+  .comparison { font-size:12px }
+  .comparison b { padding-left:3px }
+  #spark,#gauge { width:100%; height:60px; margin:6px auto 0; display:block }
+  .cards .distribution { padding:12px 14px }
+  #keys div { display:block }
+  #keys b { font-size:14px }
+  .tag { font-size:11px; padding:2px 5px }
+  .panel { padding:16px; border-radius:12px }
+  main>.panel { margin-top:12px }
+  h2 { font-size:17px }
+  .range { font-size:12px; gap:7px }
+  #dates { display:none }
+  #window { font-size:11px; padding:2px 5px }
+  .legend { font-size:12px; gap:15px; margin:13px 0 6px }
+  .legend button { gap:5px }
+  .legend button span { font-size:11px }
+  .legend i { width:15px }
+  .legend i:before { left:4px }
+  .plot { height:250px }
+  #chart { font-size:10px }
+  #tooltip { font-size:12px; padding:10px; min-width:170px }
+  .footnote { font-size:11px }
+  #hint { display:none }
+  .scroll { margin:14px -16px }
+  td:first-child,th:first-child { position:sticky; left:0; background:#f8faff; z-index:1 }
+  td:first-child button { max-width:90px; white-space:normal; display:block; text-align:left }
+  td:first-child small { margin:2px 0 0 }
+  td,th { padding:10px; font-size:12px }
+  td:first-child,th:first-child { padding-left:16px }
+  .pager,.subtle,.outline { font-size:12px }
+  dl { display:block; margin-top:10px; font-size:13px }
+  dt { margin:12px 0 3px }
+  footer.wrap { font-size:11px }
+}
+@media(max-width:480px) {
+  .heading { display:block }
+  .options { margin-top:12px; justify-content:space-between }
+  #freq { flex:1; max-width:230px }
+  #freq button { flex:1; min-width:31px }
+  .legend button span { display:none }
+  .footnote { letter-spacing:-.25px }
+  .updated { letter-spacing:-.2px }
+  .reading { white-space:nowrap }
+  #price { font-size:clamp(18px,5.7vw,24px) }
+  #keys { font-size:11px }
+  .pager { gap:6px }
+  .pager .outline { padding:5px 7px }
+  #download { padding:5px 8px }
+  .stat h2 small { margin-left:0; font-size:10px }
+}
+@media(max-width:369px) {
+  .github { display:none }
+  .cards .stat { padding:11px 9px }
+  .stat h2 { font-size:11px }
+  .reading strong { font-size:23px }
+  #detailTitle { display:none }
+  .types button { min-width:29px }
+  .footnote { font-size:10px }
+  #keys i { display:none }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#overview" aria-label="BTC 市场观察首页">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#f7931a"/>
+        <g fill="#fff" transform="rotate(14 16 16)"><path fill-rule="evenodd" d="M8 8h10q7 0 7 4.2 0 2.7-3.1 3.6Q26 16.4 26 20q0 5-8 5H8v-2.7h2q1 0 1-1v-9.6q0-1-1-1H8zm7 2.7v4.1h2q4 0 4-2.1t-4-2zm0 6.6v5h2q4.8 0 4.8-2.5T17 17.3z"/><path d="M13 5h2v4h-2zm4 0h2v4h-2zm-4 19h2v4h-2zm4 0h2v4h-2z"/></g>
+      </svg>BTC 市场观察
+    </a>
+    <nav aria-label="页面导航"><a href="#overview" class="current">市场概览</a><a href="#history">历史明细</a><a href="#method">数据口径</a></nav>
+    <div class="updated"><i></i><span>数据截至</span> <time id="asOf"></time> UTC</div>
+    <a class="github" href="https://github.com/kim010010110110100101101101/btc-fear-greed" title="GitHub 仓库" aria-label="GitHub 仓库" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.83 0c2.22-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7z"/></svg>
+    </a>
+  </div>
+</header>
+<main class="wrap" id="overview">
+  <div id="notice" role="status">正在读取市场数据…</div>
+  <div class="heading">
+    <h1>BTC 恐慌与贪婪指数</h1>
+    <div class="options">
+      <div id="freq" role="group" aria-label="统计周期" class="switch">
+        <button data-key="day">日</button><button data-key="week">周</button><button data-key="month">月</button><button data-key="quarter">季</button>
+      </div>
+      <div id="mode" class="switch" role="group" aria-label="统计方式" hidden><button data-key="last">期末值</button><button data-key="mean">日均值</button></div>
+    </div>
+  </div>
+  <div class="cards">
+    <section class="panel stat">
+      <div><h2 id="indexName">恐慌与贪婪指数</h2>
+        <div class="reading"><strong id="index">—</strong><span id="mood" class="tag"></span></div>
+        <div class="comparison" id="indexChange"></div>
+      </div>
+      <svg id="gauge" viewBox="0 0 146 91" aria-hidden="true"></svg>
+    </section>
+    <section class="panel stat">
+      <div><h2 id="priceName">BTC 收盘价 <small>USD</small></h2>
+        <div class="reading"><strong id="price">—</strong></div>
+        <div class="comparison" id="priceChange"></div>
+      </div>
+      <svg id="spark" viewBox="0 0 150 80" aria-hidden="true"></svg>
+    </section>
+    <section class="panel distribution">
+      <div class="row"><h2>区间情绪分布</h2><span class="subtle" id="sample"></span></div>
+      <div id="bar"></div><div id="keys"></div>
+    </section>
+  </div>
+  <section class="panel chartPanel">
+    <div class="row titleRow"><h2>指数与价格走势</h2>
+      <div class="range"><span id="window"></span><span id="dates"></span></div>
+      <div class="types switch" id="type" role="group" aria-label="指数图形">
+        <button data-key="line" aria-label="指数折线图" title="指数折线图"><svg viewBox="0 0 20 20"><path d="M2 15 7.5 9l4 3L18 4"/></svg></button>
+        <button data-key="bars" aria-label="指数柱形图" title="指数柱形图"><svg viewBox="0 0 20 20"><path d="M4 16v-5m6 5V4m6 12V8" stroke-width="3"/></svg></button>
+      </div>
+    </div>
+    <div class="row legend">
+      <button id="showIndex" aria-pressed="true"><i></i>恐慌与贪婪指数<span>左轴</span></button>
+      <button id="showPrice" aria-pressed="true"><i></i>BTC 价格<span>右轴 · USD</span></button>
+    </div>
+    <div class="plot" tabindex="0" role="group" aria-label="对照图，左右键逐期查看，Esc 取消固定">
+      <svg id="chart" width="100%" height="100%" aria-hidden="true"></svg>
+      <div id="tooltip" hidden></div>
+    </div>
+    <div class="row footnote">
+      <span>数据来源　<a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">Alternative.me</a> · <a href="https://exchange.coinbase.com/trade/BTC-USD" target="_blank" rel="noopener">Coinbase Exchange</a></span>
+      <span id="hint">点击图表固定读数</span>
+    </div>
+  </section>
+
+  <section class="panel" id="history">
+    <div class="row"><h2>历史明细</h2><span id="detailTitle" class="subtle"></span>
+      <button id="download" class="outline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出 CSV</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>日期（UTC）</th><th>情绪</th><th>指数</th><th>指数变化</th><th>BTC 价格（USD）</th><th>价格涨跌幅</th><th>有效天数</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="row pager"><span id="count"></span><button class="outline" id="prev">上一页</button><span id="page"></span><button class="outline" id="next">下一页</button></div>
+  </section>
+
+  <section class="panel" id="method">
+    <h2>数据口径</h2>
+    <dl>
+      <dt>指数和价格</dt>
+      <dd><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">Alternative.me</a> 每日公布恐慌与贪婪指数，0 表示极度恐慌，100 表示极度贪婪。按同一 UTC 日期匹配 <a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles" target="_blank" rel="noopener">Coinbase Exchange</a> 的 BTC/USD 日收盘价。指数和收盘价的公布时刻不同。</dd>
+      <dt>统计范围</dt>
+      <dd>日线近 3 个月，周线近 1 年，月线和季线近 3 年。按期末日期筛选，包含边界日。每周从周一开始，按自然月和自然季度分组。进行中的周期统计至最后一个已收盘日。</dd>
+      <dt>计算方式</dt>
+      <dd>期末值取该期最后一个已收盘日的指数和价格。日均值取该期配对日期的算术平均。变动与上一期同口径数值比较。情绪分布按当前窗口的各期读数计数，指数按 25、46、54、75 分为五档，临界值归较低档。</dd>
+      <dt>更新与缺口</dt>
+      <dd id="coverage"></dd>
+    </dl>
+  </section>
+</main>
+<footer class="wrap"><span>BTC 市场观察 · 仅供数据研究，不构成投资建议</span><a href="#overview">返回顶部 ↑</a></footer>
+<script id="embedded" type="application/json">{"asOf":"2026-12-26","timezone":"UTC","currency":"USD","missingIndex":["2024-10-26"],"series":{"day":{"cutoff":"2026-09-26","periods":[{"start":"2026-09-26","end":"2026-09-26","partial":false,"count":1,"days":1,"index":74,"price":84416.65,"meanIndex":74,"meanPrice":84416.65},{"start":"2026-09-27","end":"2026-09-27","partial":false,"count":1,"days":1,"index":70,"price":84462.14,"meanIndex":70,"meanPrice":84462.14},{"start":"2026-09-28","end":"2026-09-28","partial":false,"count":1,"days":1,"index":74,"price":83456.74,"meanIndex":74,"meanPrice":83456.74},{"start":"2026-09-29","end":"2026-09-29","partial":false,"count":1,"days":1,"index":73,"price":83638.42,"meanIndex":73,"meanPrice":83638.42},{"start":"2026-09-30","end":"2026-09-30","partial":false,"count":1,"days":1,"index":71,"price":83556.14,"meanIndex":71,"meanPrice":83556.14},{"start":"2026-10-01","end":"2026-10-01","partial":false,"count":1,"days":1,"index":74,"price":84848.73,"meanIndex":74,"meanPrice":84848.73},{"start":"2026-10-02","end":"2026-10-02","partial":false,"count":1,"days":1,"index":72,"price":84504.88,"meanIndex":72,"meanPrice":84504.88},{"start":"2026-10-03","end":"2026-10-03","partial":false,"count":1,"days":1,"index":67,"price":84742.22,"meanIndex":67,"meanPrice":84742.22},{"start":"2026-10-04","end":"2026-10-04","partial":false,"count":1,"days":1,"index":65,"price":86507.11,"meanIndex":65,"meanPrice":86507.11},{"start":"2026-10-05","end":"2026-10-05","partial":false,"count":1,"days":1,"index":70,"price":85748.96,"meanIndex":70,"meanPrice":85748.96},{"start":"2026-10-06","end":"2026-10-06","partial":false,"count":1,"days":1,"index":73,"price":85539.77,"meanIndex":73,"meanPrice":85539.77},{"start":"2026-10-07","end":"2026-10-07","partial":false,"count":1,"days":1,"index":71,"price":83275.06,"meanIndex":71,"meanPrice":83275.06},{"start":"2026-10-08","end":"2026-10-08","partial":false,"count":1,"days":1,"index":64,"price":81692.79,"meanIndex":64,"meanPrice":81692.79},{"start":"2026-10-09","end":"2026-10-09","partial":false,"count":1,"days":1,"index":59,"price":82544.71,"meanIndex":59,"meanPrice":82544.71},{"start":"2026-10-10","end":"2026-10-10","partial":false,"count":1,"days":1,"index":64,"price":82910.8,"meanIndex":64,"meanPrice":82910.8},{"start":"2026-10-11","end":"2026-10-11","partial":false,"count":1,"days":1,"index":61,"price":83678.29,"meanIndex":61,"meanPrice":83678.29},{"start":"2026-10-12","end":"2026-10-12","partial":false,"count":1,"days":1,"index":69,"price":81742.5,"meanIndex":69,"meanPrice":81742.5},{"start":"2026-10-13","end":"2026-10-13","partial":false,"count":1,"days":1,"index":57,"price":83101.99,"meanIndex":57,"meanPrice":83101.99},{"start":"2026-10-14","end":"2026-10-14","partial":false,"count":1,"days":1,"index":62,"price":81566.29,"meanIndex":62,"meanPrice":81566.29},{"start":"2026-10-15","end":"2026-10-15","partial":false,"count":1,"days":1,"index":53,"price":82131.46,"meanIndex":53,"meanPrice":82131.46},{"start":"2026-10-16","end":"2026-10-16","partial":false,"count":1,"days":1,"index":63,"price":81500.04,"meanIndex":63,"meanPrice":81500.04},{"start":"2026-10-17","end":"2026-10-17","partial":false,"count":1,"days":1,"index":55,"price":81378.21,"meanIndex":55,"meanPrice":81378.21},{"start":"2026-10-18","end":"2026-10-18","partial":false,"count":1,"days":1,"index":53,"price":82006.85,"meanIndex":53,"meanPrice":82006.85},{"start":"2026-10-19","end":"2026-10-19","partial":false,"count":1,"days":1,"index":59,"price":81837.69,"meanIndex":59,"meanPrice":81837.69},{"start":"2026-10-20","end":"2026-10-20","partial":false,"count":1,"days":1,"index":55,"price":82938.26,"meanIndex":55,"meanPrice":82938.26},{"start":"2026-10-21","end":"2026-10-21","partial":false,"count":1,"days":1,"index":63,"price":84024.67,"meanIndex":63,"meanPrice":84024.67},{"start":"2026-10-22","end":"2026-10-22","partial":false,"count":1,"days":1,"index":68,"price":81307.16,"meanIndex":68,"meanPrice":81307.16},{"start":"2026-10-23","end":"2026-10-23","partial":false,"count":1,"days":1,"index":50,"price":81078.04,"meanIndex":50,"meanPrice":81078.04},{"start":"2026-10-24","end":"2026-10-24","partial":false,"count":1,"days":1,"index":51,"price":80769.67,"meanIndex":51,"meanPrice":80769.67},{"start":"2026-10-25","end":"2026-10-25","partial":false,"count":1,"days":1,"index":54,"price":80053.16,"meanIndex":54,"meanPrice":80053.16},{"start":"2026-10-26","end":"2026-10-26","partial":false,"count":1,"days":1,"index":50,"price":80008.79,"meanIndex":50,"meanPrice":80008.79},{"start":"2026-10-27","end":"2026-10-27","partial":false,"count":1,"days":1,"index":48,"price":80799.51,"meanIndex":48,"meanPrice":80799.51},{"start":"2026-10-28","end":"2026-10-28","partial":false,"count":1,"days":1,"index":51,"price":81249.31,"meanIndex":51,"meanPrice":81249.31},{"start":"2026-10-29","end":"2026-10-29","partial":false,"count":1,"days":1,"index":51,"price":77780.33,"meanIndex":51,"meanPrice":77780.33},{"start":"2026-10-30","end":"2026-10-30","partial":false,"count":1,"days":1,"index":30,"price":77180.42,"meanIndex":30,"meanPrice":77180.42},{"start":"2026-10-31","end":"2026-10-31","partial":false,"count":1,"days":1,"index":30,"price":77423.98,"meanIndex":30,"meanPrice":77423.98},{"start":"2026-11-01","end":"2026-11-01","partial":false,"count":1,"days":1,"index":34,"price":78230.55,"meanIndex":34,"meanPrice":78230.55},{"start":"2026-11-02","end":"2026-11-02","partial":false,"count":1,"days":1,"index":37,"price":76674.13,"meanIndex":37,"meanPrice":76674.13},{"start":"2026-11-03","end":"2026-11-03","partial":false,"count":1,"days":1,"index":26,"price":77336.75,"meanIndex":26,"meanPrice":77336.75},{"start":"2026-11-04","end":"2026-11-04","partial":false,"count":1,"days":1,"index":34,"price":80428.31,"meanIndex":34,"meanPrice":80428.31},{"start":"2026-11-05","end":"2026-11-05","partial":false,"count":1,"days":1,"index":50,"price":75969.06,"meanIndex":50,"meanPrice":75969.06},{"start":"2026-11-06","end":"2026-11-06","partial":false,"count":1,"days":1,"index":28,"price":75731.04,"meanIndex":28,"meanPrice":75731.04},{"start":"2026-11-07","end":"2026-11-07","partial":false,"count":1,"days":1,"index":25,"price":75753.96,"meanIndex":25,"meanPrice":75753.96},{"start":"2026-11-08","end":"2026-11-08","partial":false,"count":1,"days":1,"index":28,"price":74754.08,"meanIndex":28,"meanPrice":74754.08},{"start":"2026-11-09","end":"2026-11-09","partial":false,"count":1,"days":1,"index":29,"price":75259.28,"meanIndex":29,"meanPrice":75259.28},{"start":"2026-11-10","end":"2026-11-10","partial":false,"count":1,"days":1,"index":32,"price":73697.87,"meanIndex":32,"meanPrice":73697.87},{"start":"2026-11-11","end":"2026-11-11","partial":false,"count":1,"days":1,"index":29,"price":73927.63,"meanIndex":29,"meanPrice":73927.63},{"start":"2026-11-12","end":"2026-11-12","partial":false,"count":1,"days":1,"index":28,"price":71369.9,"meanIndex":28,"meanPrice":71369.9},{"start":"2026-11-13","end":"2026-11-13","partial":false,"count":1,"days":1,"index":20,"price":68236.54,"meanIndex":20,"meanPrice":68236.54},{"start":"2026-11-14","end":"2026-11-14","partial":false,"count":1,"days":1,"index":13,"price":64118.79,"meanIndex":13,"meanPrice":64118.79},{"start":"2026-11-15","end":"2026-11-15","partial":false,"count":1,"days":1,"index":10,"price":65315.35,"meanIndex":10,"meanPrice":65315.35},{"start":"2026-11-16","end":"2026-11-16","partial":false,"count":1,"days":1,"index":10,"price":64816.79,"meanIndex":10,"meanPrice":64816.79},{"start":"2026-11-17","end":"2026-11-17","partial":false,"count":1,"days":1,"index":12,"price":64873.18,"meanIndex":12,"meanPrice":64873.18},{"start":"2026-11-18","end":"2026-11-18","partial":false,"count":1,"days":1,"index":11,"price":62981.71,"meanIndex":11,"meanPrice":62981.71},{"start":"2026-11-19","end":"2026-11-19","partial":false,"count":1,"days":1,"index":10,"price":61913.23,"meanIndex":10,"meanPrice":61913.23},{"start":"2026-11-20","end":"2026-11-20","partial":false,"count":1,"days":1,"index":12,"price":58814.99,"meanIndex":12,"meanPrice":58814.99},{"start":"2026-11-21","end":"2026-11-21","partial":false,"count":1,"days":1,"index":12,"price":60086,"meanIndex":12,"meanPrice":60086},{"start":"2026-11-22","end":"2026-11-22","partial":false,"count":1,"days":1,"index":11,"price":61163.01,"meanIndex":11,"meanPrice":61163.01},{"start":"2026-11-23","end":"2026-11-23","partial":false,"count":1,"days":1,"index":11,"price":61189.97,"meanIndex":11,"meanPrice":61189.97},{"start":"2026-11-24","end":"2026-11-24","partial":false,"count":1,"days":1,"index":11,"price":59740.87,"meanIndex":11,"meanPrice":59740.87},{"start":"2026-11-25","end":"2026-11-25","partial":false,"count":1,"days":1,"index":13,"price":60383.51,"meanIndex":13,"meanPrice":60383.51},{"start":"2026-11-26","end":"2026-11-26","partial":false,"count":1,"days":1,"index":11,"price":60495.57,"meanIndex":11,"meanPrice":60495.57},{"start":"2026-11-27","end":"2026-11-27","partial":false,"count":1,"days":1,"index":12,"price":59858.49,"meanIndex":12,"meanPrice":59858.49},{"start":"2026-11-28","end":"2026-11-28","partial":false,"count":1,"days":1,"index":10,"price":59315.85,"meanIndex":10,"meanPrice":59315.85},{"start":"2026-11-29","end":"2026-11-29","partial":false,"count":1,"days":1,"index":11,"price":59938.8,"meanIndex":11,"meanPrice":59938.8},{"start":"2026-11-30","end":"2026-11-30","partial":false,"count":1,"days":1,"index":19,"price":59539.5,"meanIndex":19,"meanPrice":59539.5},{"start":"2026-12-01","end":"2026-12-01","partial":false,"count":1,"days":1,"index":12,"price":59626.54,"meanIndex":12,"meanPrice":59626.54},{"start":"2026-12-02","end":"2026-12-02","partial":false,"count":1,"days":1,"index":12,"price":58856.59,"meanIndex":12,"meanPrice":58856.59},{"start":"2026-12-03","end":"2026-12-03","partial":false,"count":1,"days":1,"index":13,"price":52752.73,"meanIndex":13,"meanPrice":52752.73},{"start":"2026-12-04","end":"2026-12-04","partial":false,"count":1,"days":1,"index":6,"price":45429.12,"meanIndex":6,"meanPrice":45429.12},{"start":"2026-12-05","end":"2026-12-05","partial":false,"count":1,"days":1,"index":9,"price":43021.46,"meanIndex":9,"meanPrice":43021.46},{"start":"2026-12-06","end":"2026-12-06","partial":false,"count":1,"days":1,"index":8,"price":46390.51,"meanIndex":8,"meanPrice":46390.51},{"start":"2026-12-07","end":"2026-12-07","partial":false,"count":1,"days":1,"index":6,"price":47399.07,"meanIndex":6,"meanPrice":47399.07},{"start":"2026-12-08","end":"2026-12-08","partial":false,"count":1,"days":1,"index":7,"price":47283.62,"meanIndex":7,"meanPrice":47283.62},{"start":"2026-12-09","end":"2026-12-09","partial":false,"count":1,"days":1,"index":5,"price":50438.99,"meanIndex":5,"meanPrice":50438.99},{"start":"2026-12-10","end":"2026-12-10","partial":false,"count":1,"days":1,"index":5,"price":46884.03,"meanIndex":5,"meanPrice":46884.03},{"start":"2026-12-11","end":"2026-12-11","partial":false,"count":1,"days":1,"index":5,"price":46934.52,"meanIndex":5,"meanPrice":46934.52},{"start":"2026-12-12","end":"2026-12-12","partial":false,"count":1,"days":1,"index":7,"price":47606.49,"meanIndex":7,"meanPrice":47606.49},{"start":"2026-12-13","end":"2026-12-13","partial":false,"count":1,"days":1,"index":7,"price":47568.4,"meanIndex":7,"meanPrice":47568.4},{"start":"2026-12-14","end":"2026-12-14","partial":false,"count":1,"days":1,"index":6,"price":45702.56,"meanIndex":6,"meanPrice":45702.56},{"start":"2026-12-15","end":"2026-12-15","partial":false,"count":1,"days":1,"index":5,"price":44237.8,"meanIndex":5,"meanPrice":44237.8},{"start":"2026-12-16","end":"2026-12-16","partial":false,"count":1,"days":1,"index":6,"price":43982.33,"meanIndex":6,"meanPrice":43982.33},{"start":"2026-12-17","end":"2026-12-17","partial":false,"count":1,"days":1,"index":8,"price":44770.85,"meanIndex":8,"meanPrice":44770.85},{"start":"2026-12-18","end":"2026-12-18","partial":false,"count":1,"days":1,"index":10,"price":45696.65,"meanIndex":10,"meanPrice":45696.65},{"start":"2026-12-19","end":"2026-12-19","partial":false,"count":1,"days":1,"index":12,"price":47045.29,"meanIndex":12,"meanPrice":47045.29},{"start":"2026-12-20","end":"2026-12-20","partial":false,"count":1,"days":1,"index":13,"price":46402.85,"meanIndex":13,"meanPrice":46402.85},{"start":"2026-12-21","end":"2026-12-21","partial":false,"count":1,"days":1,"index":14,"price":44995.99,"meanIndex":14,"meanPrice":44995.99},{"start":"2026-12-22","end":"2026-12-22","partial":false,"count":1,"days":1,"index":12,"price":47976.41,"meanIndex":12,"meanPrice":47976.41},{"start":"2026-12-23","end":"2026-12-23","partial":false,"count":1,"days":1,"index":10,"price":47002.85,"meanIndex":10,"meanPrice":47002.85},{"start":"2026-12-24","end":"2026-12-24","partial":false,"count":1,"days":1,"index":13,"price":49181.35,"meanIndex":13,"meanPrice":49181.35},{"start":"2026-12-25","end":"2026-12-25","partial":false,"count":1,"days":1,"index":15,"price":49873.28,"meanIndex":15,"meanPrice":49873.28},{"start":"2026-12-26","end":"2026-12-26","partial":false,"count":1,"days":1,"index":15,"price":49303.86,"meanIndex":15,"meanPrice":49303.86}]},"week":{"cutoff":"2025-12-26","periods":[{"start":"2025-12-22","end":"2025-12-28","partial":false,"count":7,"days":7,"index":24,"price":87877.29,"meanIndex":23.29,"meanPrice":87678.3},{"start":"2025-12-29","end":"2026-01-04","partial":false,"count":7,"days":7,"index":25,"price":91494,"meanIndex":24.29,"meanPrice":89113.51},{"start":"2026-01-05","end":"2026-01-11","partial":false,"count":7,"days":7,"index":29,"price":90872.01,"meanIndex":31.57,"meanPrice":91667.26},{"start":"2026-01-12","end":"2026-01-18","partial":false,"count":7,"days":7,"index":49,"price":93633.53,"meanIndex":44.29,"meanPrice":94766.09},{"start":"2026-01-19","end":"2026-01-25","partial":false,"count":7,"days":7,"index":25,"price":86561.94,"meanIndex":27.71,"meanPrice":89259.5},{"start":"2026-01-26","end":"2026-02-01","partial":false,"count":7,"days":7,"index":14,"price":76895.53,"meanIndex":22,"meanPrice":84385.3},{"start":"2026-02-02","end":"2026-02-08","partial":false,"count":7,"days":7,"index":7,"price":70279.33,"meanIndex":11.29,"meanPrice":71452.73},{"start":"2026-02-09","end":"2026-02-15","partial":false,"count":7,"days":7,"index":8,"price":68792,"meanIndex":9.29,"meanPrice":68504.22},{"start":"2026-02-16","end":"2026-02-22","partial":false,"count":7,"days":7,"index":9,"price":67617.98,"meanIndex":9,"meanPrice":67610.76},{"start":"2026-02-23","end":"2026-03-01","partial":false,"count":7,"days":7,"index":14,"price":65769,"meanIndex":10.43,"meanPrice":66110.58},{"start":"2026-03-02","end":"2026-03-08","partial":false,"count":7,"days":7,"index":12,"price":65970.56,"meanIndex":14,"meanPrice":68868.18},{"start":"2026-03-09","end":"2026-03-15","partial":false,"count":7,"days":7,"index":15,"price":72830.01,"meanIndex":14.29,"meanPrice":70591.27},{"start":"2026-03-16","end":"2026-03-22","partial":false,"count":7,"days":7,"index":10,"price":67844.94,"meanIndex":19,"meanPrice":71033.98},{"start":"2026-03-23","end":"2026-03-29","partial":false,"count":7,"days":7,"index":9,"price":65956.94,"meanIndex":11,"meanPrice":68586.96},{"start":"2026-03-30","end":"2026-04-05","partial":false,"count":7,"days":7,"index":12,"price":69005,"meanIndex":10.14,"meanPrice":67603.23},{"start":"2026-04-06","end":"2026-04-12","partial":false,"count":7,"days":7,"index":16,"price":70755.35,"meanIndex":14.57,"meanPrice":71498.15},{"start":"2026-04-13","end":"2026-04-19","partial":false,"count":7,"days":7,"index":27,"price":73823.14,"meanIndex":21.86,"meanPrice":75040.34},{"start":"2026-04-20","end":"2026-04-26","partial":false,"count":7,"days":7,"index":33,"price":78673.83,"meanIndex":34.71,"meanPrice":77498.52},{"start":"2026-04-27","end":"2026-05-03","partial":false,"count":7,"days":7,"index":47,"price":78558.89,"meanIndex":35.29,"meanPrice":77316.62},{"start":"2026-05-04","end":"2026-05-10","partial":false,"count":7,"days":7,"index":47,"price":82199.99,"meanIndex":43.71,"meanPrice":80749.76},{"start":"2026-05-11","end":"2026-05-17","partial":false,"count":7,"days":7,"index":27,"price":77407.59,"meanIndex":39.14,"meanPrice":79593},{"start":"2026-05-18","end":"2026-05-24","partial":false,"count":7,"days":7,"index":25,"price":76975.99,"meanIndex":27.14,"meanPrice":76829.28},{"start":"2026-05-25","end":"2026-05-31","partial":false,"count":7,"days":7,"index":28,"price":73575.17,"meanIndex":26.43,"meanPrice":74516.62},{"start":"2026-06-01","end":"2026-06-07","partial":false,"count":7,"days":7,"index":12,"price":63302.73,"meanIndex":15.86,"meanPrice":64429.14},{"start":"2026-06-08","end":"2026-06-14","partial":false,"count":7,"days":7,"index":18,"price":65706.62,"meanIndex":11.71,"meanPrice":63348.1},{"start":"2026-06-15","end":"2026-06-21","partial":false,"count":7,"days":7,"index":23,"price":63235.63,"meanIndex":20,"meanPrice":64307.47},{"start":"2026-06-22","end":"2026-06-28","partial":false,"count":7,"days":7,"index":18,"price":59474.01,"meanIndex":16.86,"meanPrice":60956.23},{"start":"2026-06-29","end":"2026-07-05","partial":false,"count":7,"days":7,"index":23,"price":63580.44,"meanIndex":17.57,"meanPrice":61331.32},{"start":"2026-07-06","end":"2026-07-12","partial":false,"count":7,"days":7,"index":26,"price":63740.32,"meanIndex":24,"meanPrice":63482.84},{"start":"2026-07-13","end":"2026-07-19","partial":false,"count":7,"days":7,"index":28,"price":64681.78,"meanIndex":25.71,"meanPrice":64158.99},{"start":"2026-07-20","end":"2026-07-26","partial":false,"count":7,"days":7,"index":26,"price":65341.07,"meanIndex":28.43,"meanPrice":65226.72},{"start":"2026-07-27","end":"2026-08-02","partial":false,"count":7,"days":7,"index":27,"price":63499.49,"meanIndex":27.86,"meanPrice":63607.03},{"start":"2026-08-03","end":"2026-08-09","partial":false,"count":7,"days":7,"index":31,"price":64848.69,"meanIndex":27.86,"meanPrice":64433.77},{"start":"2026-08-10","end":"2026-08-16","partial":false,"count":7,"days":7,"index":34,"price":62836.66,"meanIndex":30.29,"meanPrice":63301.61},{"start":"2026-08-17","end":"2026-08-23","partial":false,"count":7,"days":7,"index":66,"price":77729.36,"meanIndex":55.57,"meanPrice":72083.82},{"start":"2026-08-24","end":"2026-08-30","partial":false,"count":7,"days":7,"index":69,"price":77665.14,"meanIndex":70.43,"meanPrice":78649.74},{"start":"2026-08-31","end":"2026-09-06","partial":false,"count":7,"days":7,"index":73,"price":80339.13,"meanIndex":68.43,"meanPrice":79196.94},{"start":"2026-09-07","end":"2026-09-13","partial":false,"count":7,"days":7,"index":61,"price":76799.85,"meanIndex":65,"meanPrice":77661.55},{"start":"2026-09-14","end":"2026-09-20","partial":false,"count":7,"days":7,"index":71,"price":81159.64,"meanIndex":60.71,"meanPrice":78503.07},{"start":"2026-09-21","end":"2026-09-27","partial":false,"count":7,"days":7,"index":70,"price":84462.14,"meanIndex":72.14,"meanPrice":84932.67},{"start":"2026-09-28","end":"2026-10-04","partial":false,"count":7,"days":7,"index":65,"price":86507.11,"meanIndex":70.86,"meanPrice":84464.89},{"start":"2026-10-05","end":"2026-10-11","partial":false,"count":7,"days":7,"index":61,"price":83678.29,"meanIndex":66,"meanPrice":83627.2},{"start":"2026-10-12","end":"2026-10-18","partial":false,"count":7,"days":7,"index":53,"price":82006.85,"meanIndex":58.86,"meanPrice":81918.19},{"start":"2026-10-19","end":"2026-10-25","partial":false,"count":7,"days":7,"index":54,"price":80053.16,"meanIndex":57.14,"meanPrice":81715.52},{"start":"2026-10-26","end":"2026-11-01","partial":false,"count":7,"days":7,"index":34,"price":78230.55,"meanIndex":42,"meanPrice":78953.27},{"start":"2026-11-02","end":"2026-11-08","partial":false,"count":7,"days":7,"index":28,"price":74754.08,"meanIndex":32.57,"meanPrice":76663.9},{"start":"2026-11-09","end":"2026-11-15","partial":false,"count":7,"days":7,"index":10,"price":65315.35,"meanIndex":23,"meanPrice":70275.05},{"start":"2026-11-16","end":"2026-11-22","partial":false,"count":7,"days":7,"index":11,"price":61163.01,"meanIndex":11.14,"meanPrice":62092.7},{"start":"2026-11-23","end":"2026-11-29","partial":false,"count":7,"days":7,"index":11,"price":59938.8,"meanIndex":11.29,"meanPrice":60131.87},{"start":"2026-11-30","end":"2026-12-06","partial":false,"count":7,"days":7,"index":8,"price":46390.51,"meanIndex":11.29,"meanPrice":52230.92},{"start":"2026-12-07","end":"2026-12-13","partial":false,"count":7,"days":7,"index":7,"price":47568.4,"meanIndex":6,"meanPrice":47730.73},{"start":"2026-12-14","end":"2026-12-20","partial":false,"count":7,"days":7,"index":13,"price":46402.85,"meanIndex":8.57,"meanPrice":45405.48},{"start":"2026-12-21","end":"2026-12-26","partial":true,"count":6,"days":6,"index":15,"price":49303.86,"meanIndex":13.17,"meanPrice":48055.62}]},"month":{"cutoff":"2023-12-26","periods":[{"start":"2023-12-01","end":"2023-12-31","partial":false,"count":31,"days":31,"index":67,"price":42288.06,"meanIndex":71.13,"meanPrice":42549.02},{"start":"2024-01-01","end":"2024-01-31","partial":false,"count":31,"days":31,"index":60,"price":42548.08,"meanIndex":61.77,"meanPrice":42919.67},{"start":"2024-02-01","end":"2024-02-29","partial":false,"count":29,"days":29,"index":80,"price":61179.03,"meanIndex":71.17,"meanPrice":49877.94},{"start":"2024-03-01","end":"2024-03-31","partial":false,"count":31,"days":31,"index":75,"price":71288.9,"meanIndex":79.65,"meanPrice":67699.08},{"start":"2024-04-01","end":"2024-04-30","partial":false,"count":30,"days":30,"index":67,"price":60622.1,"meanIndex":71.83,"meanPrice":65890.5},{"start":"2024-05-01","end":"2024-05-31","partial":false,"count":31,"days":31,"index":73,"price":67472.41,"meanIndex":67,"meanPrice":65263.28},{"start":"2024-06-01","end":"2024-06-30","partial":false,"count":30,"days":30,"index":47,"price":62668.26,"meanIndex":63.53,"meanPrice":65895.81},{"start":"2024-07-01","end":"2024-07-31","partial":false,"count":31,"days":31,"index":61,"price":64609.62,"meanIndex":52.35,"meanPrice":62799.48},{"start":"2024-08-01","end":"2024-08-31","partial":false,"count":31,"days":31,"index":29,"price":58968.37,"meanIndex":35.13,"meanPrice":59912.56},{"start":"2024-09-01","end":"2024-09-30","partial":false,"count":30,"days":30,"index":61,"price":63301.25,"meanIndex":41.87,"meanPrice":60358.72},{"start":"2024-10-01","end":"2024-10-31","partial":false,"count":30,"days":31,"index":77,"price":70197.83,"meanIndex":59.6,"meanPrice":65531.67},{"start":"2024-11-01","end":"2024-11-30","partial":false,"count":30,"days":30,"index":84,"price":96465.42,"meanIndex":80,"meanPrice":86579.14},{"start":"2024-12-01","end":"2024-12-31","partial":false,"count":31,"days":31,"index":64,"price":93354.22,"meanIndex":76.32,"meanPrice":98238.38},{"start":"2025-01-01","end":"2025-01-31","partial":false,"count":31,"days":31,"index":76,"price":102411.26,"meanIndex":71.68,"meanPrice":100004.67},{"start":"2025-02-01","end":"2025-02-28","partial":false,"count":28,"days":28,"index":16,"price":84297.73,"meanIndex":45.89,"meanPrice":95274.38},{"start":"2025-03-01","end":"2025-03-31","partial":false,"count":31,"days":31,"index":34,"price":82534.32,"meanIndex":32.52,"meanPrice":85088.93},{"start":"2025-04-01","end":"2025-04-30","partial":false,"count":30,"days":30,"index":56,"price":94182.54,"meanIndex":40.63,"meanPrice":86461.44},{"start":"2025-05-01","end":"2025-05-31","partial":false,"count":31,"days":31,"index":50,"price":104645.87,"meanIndex":68.19,"meanPrice":103658.86},{"start":"2025-06-01","end":"2025-06-30","partial":false,"count":30,"days":30,"index":66,"price":107173.21,"meanIndex":60.7,"meanPrice":105829.08},{"start":"2025-07-01","end":"2025-07-31","partial":false,"count":31,"days":31,"index":72,"price":115761.13,"meanIndex":71.35,"meanPrice":115375.06},{"start":"2025-08-01","end":"2025-08-31","partial":false,"count":31,"days":31,"index":48,"price":108247.95,"meanIndex":57.84,"meanPrice":114839.4},{"start":"2025-09-01","end":"2025-09-30","partial":false,"count":30,"days":30,"index":50,"price":114067.71,"meanIndex":48.03,"meanPrice":113173.34},{"start":"2025-10-01","end":"2025-10-31","partial":false,"count":31,"days":31,"index":29,"price":109555.27,"meanIndex":43.74,"meanPrice":114065.78},{"start":"2025-11-01","end":"2025-11-30","partial":false,"count":30,"days":30,"index":28,"price":90369.51,"meanIndex":20.83,"meanPrice":96252.19},{"start":"2025-12-01","end":"2025-12-31","partial":false,"count":31,"days":31,"index":21,"price":87497.94,"meanIndex":22.23,"meanPrice":88920.4},{"start":"2026-01-01","end":"2026-01-31","partial":false,"count":31,"days":31,"index":20,"price":78648,"meanIndex":31.19,"meanPrice":90465.8},{"start":"2026-02-01","end":"2026-02-28","partial":false,"count":28,"days":28,"index":11,"price":66967.85,"meanIndex":10,"meanPrice":68816.95},{"start":"2026-03-01","end":"2026-03-31","partial":false,"count":31,"days":31,"index":11,"price":68221.85,"meanIndex":14.23,"meanPrice":69493.25},{"start":"2026-04-01","end":"2026-04-30","partial":false,"count":30,"days":30,"index":29,"price":76305.78,"meanIndex":22.83,"meanPrice":73742.12},{"start":"2026-05-01","end":"2026-05-31","partial":false,"count":31,"days":31,"index":28,"price":73575.17,"meanIndex":34.42,"meanPrice":77977.29},{"start":"2026-06-01","end":"2026-06-30","partial":false,"count":30,"days":30,"index":15,"price":58523.93,"meanIndex":15.93,"meanPrice":62999.11},{"start":"2026-07-01","end":"2026-07-31","partial":false,"count":31,"days":31,"index":25,"price":62825.9,"meanIndex":25.29,"meanPrice":63861.23},{"start":"2026-08-01","end":"2026-08-31","partial":false,"count":31,"days":31,"index":62,"price":78562.74,"meanIndex":45.32,"meanPrice":69487.39},{"start":"2026-09-01","end":"2026-09-30","partial":false,"count":30,"days":30,"index":71,"price":83556.14,"meanIndex":67.33,"meanPrice":80471.61},{"start":"2026-10-01","end":"2026-10-31","partial":false,"count":31,"days":31,"index":30,"price":77423.98,"meanIndex":58.45,"meanPrice":82124.89},{"start":"2026-11-01","end":"2026-11-30","partial":false,"count":30,"days":30,"index":19,"price":59539.5,"meanIndex":19.97,"meanPrice":67397.16},{"start":"2026-12-01","end":"2026-12-26","partial":true,"count":26,"days":26,"index":15,"price":49303.86,"meanIndex":9.27,"meanPrice":47937.08}]},"quarter":{"cutoff":"2023-12-26","periods":[{"start":"2023-10-01","end":"2023-12-31","partial":false,"count":92,"days":92,"index":67,"price":42288.06,"meanIndex":64.78,"meanPrice":36298.05},{"start":"2024-01-01","end":"2024-03-31","partial":false,"count":91,"days":91,"index":75,"price":71288.9,"meanIndex":70.86,"meanPrice":53578.48},{"start":"2024-04-01","end":"2024-06-30","partial":false,"count":91,"days":91,"index":47,"price":62668.26,"meanIndex":67.45,"meanPrice":65678.58},{"start":"2024-07-01","end":"2024-09-30","partial":false,"count":92,"days":92,"index":61,"price":63301.25,"meanIndex":43.13,"meanPrice":61030.81},{"start":"2024-10-01","end":"2024-12-31","partial":false,"count":91,"days":92,"index":64,"price":93354.22,"meanIndex":72.02,"meanPrice":83612.24},{"start":"2025-01-01","end":"2025-03-31","partial":false,"count":90,"days":90,"index":34,"price":82534.32,"meanIndex":50.17,"meanPrice":93395.38},{"start":"2025-04-01","end":"2025-06-30","partial":false,"count":91,"days":91,"index":66,"price":107173.21,"meanIndex":56.64,"meanPrice":98704.84},{"start":"2025-07-01","end":"2025-09-30","partial":false,"count":92,"days":92,"index":50,"price":114067.71,"meanIndex":59.2,"meanPrice":114476.61},{"start":"2025-10-01","end":"2025-12-31","partial":false,"count":92,"days":92,"index":21,"price":87497.94,"meanIndex":29.02,"meanPrice":99784.1},{"start":"2026-01-01","end":"2026-03-31","partial":false,"count":90,"days":90,"index":11,"price":68221.85,"meanIndex":18.76,"meanPrice":76506.72},{"start":"2026-04-01","end":"2026-06-30","partial":false,"count":91,"days":91,"index":15,"price":58523.93,"meanIndex":24.51,"meanPrice":71643.22},{"start":"2026-07-01","end":"2026-09-30","partial":false,"count":92,"days":92,"index":71,"price":83556.14,"meanIndex":45.75,"meanPrice":71173.43},{"start":"2026-10-01","end":"2026-12-26","partial":true,"count":87,"days":87,"index":15,"price":49303.86,"meanIndex":30.48,"meanPrice":66829.32}]}}}</script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const text = (selector, value) => { $(selector).textContent = value; };
+const html = (selector, value) => { $(selector).innerHTML = value; };
+const money = value => value.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 });
+const decimal = value => Number(value.toFixed(2));
+const signed = value => (value > 0 ? '+' : '') + value;
+const changeClass = n => n > 0 ? 'pos' : n < 0 ? 'neg' : '';
+const freqNames = {day:'日',week:'周',month:'月',quarter:'季'};
+const windows = {day:'近 3 个月',week:'近 1 年',month:'近 3 年',quarter:'近 3 年'};
+const moods = [
+  [25, '极度恐慌', '#ee605b', '#c94037', '#ffedeb'],
+  [46, '恐慌', '#fb9c4f', '#b85a12', '#fff1e5'],
+  [54, '中性', '#f4c84e', '#956c00', '#fff7db'],
+  [75, '贪婪', '#79c6a6', '#168063', '#e7f8f1'],
+  [100,'极度贪婪', '#11aa87', '#08785d', '#def8ef']
+];
+const mood = value => moods.find(([limit]) => value <= limit);
+const tagStyle = m => '--color:' + m[3] + ';--tint:' + m[4];
+const pageSize = 10;
+const params = new URLSearchParams(location.search);
+let freq = Object.hasOwn(freqNames, params.get('freq')) ? params.get('freq') : 'day';
+let mode = params.get('mode') === 'mean' ? 'mean' : 'last';
+let type = 'line', showIndex = true, showPrice = true;
+let data, rows, page = 0, pinned = null, graph;
+const means = () => freq !== 'day' && mode === 'mean';
+const label = () => freqNames[freq] + '线 · ' + (means() ? '日均值' : '期末值');
+const dates = p => p.start === p.end ? p.end : p.start + ' – ' + p.end;
+
+function active(id, key) {
+  for (const b of $(id).children) b.setAttribute('aria-pressed', String(b.dataset.key === key));
+}
+
+function gauge(score) {
+  const point = (v, radius) => [73 - radius * Math.cos(Math.PI*v/100), 74 - radius * Math.sin(Math.PI*v/100)];
+  // Five equal visual sectors. Map each category to its own sector.
+  let v = 0, previous = 0;
+  let svg = '';
+  moods.forEach(([max,,color], i) => {
+    if (score >= previous && score <= max) v = 20*i + 20*(score - previous)/(max - previous);
+    previous = max;
+    svg += '<path d="M' + point(20*i+.8,61) + ' A61 61 0 0 1 ' + point(20*i+19.2,61) +
+      '" stroke="' + color + '" stroke-width="13" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="76 24" stroke-dashoffset="-12"/>';
+  });
+  return svg + '<path d="M68 74L73 17L78 74Z" transform="rotate(' + ((v-50)*1.8) + ' 73 74)" fill="#21344f"/>' +
+    '<circle cx="73" cy="74" r="7" fill="#21344f"/><circle cx="73" cy="74" r="2.5" fill="white"/>' +
+    '<g fill="#738299" font-size="11"><text x="6" y="89">0</text><text x="140" y="89" text-anchor="end">100</text></g>';
+}
+
+function sparkline() {
+  const values = rows.slice(-30).map(p => p.usd);
+  const min = Math.min(...values), range = Math.max(...values) - min || 1;
+  const points = values.map((v,i) => [3+142*i/(values.length-1), 67-54*(v-min)/range]);
+  const line = points.join(' ');
+  return '<defs><linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffad3a" stop-opacity=".32"/>' +
+    '<stop offset="1" stop-color="#ffad3a" stop-opacity="0"/></linearGradient></defs>' +
+    '<polygon points="3,80 ' + line + ' 145,80" fill="url(#orange)"/>' +
+    '<polyline points="' + line + '" fill="none" stroke="var(--orange)" stroke-linejoin="round" stroke-width="2.3"/>' +
+    '<circle cx="145" cy="' + points.at(-1)[1] + '" r="3.5" fill="var(--orange)"/>';
+}
+
+function cards() {
+  const p = rows.at(-1), m = mood(p.score);
+  const prefix = p.partial ? '本' + freqNames[freq] + '至今 · ' : '';
+  const vs = freq === 'day' ? '较前日' : '较上' + freqNames[freq];
+  text('#indexName', prefix + (means() ? '指数均值' : p.partial ? '指数' : '恐慌与贪婪指数'));
+  text('#index', p.score);
+  text('#mood', m[1]);
+  $('#mood').style.cssText = tagStyle(m);
+  html('#gauge', gauge(p.score));
+  html('#indexChange', vs + '<b class="' + changeClass(p.delta) + '">' + (p.delta ? signed(p.delta)+' 点' : '持平') + '</b>');
+  html('#priceName', prefix + (means() ? 'BTC 均价' : 'BTC 收盘价') + (prefix ? '' : ' <small>USD</small>'));
+  text('#price', '$' + money(p.usd));
+  html('#priceChange', vs + '<b class="' + changeClass(p.pct) + '">' + signed(p.pct) + '%</b>');
+  html('#spark', sparkline());
+  const counts = moods.map(m => rows.filter(r => mood(r.score) === m).length);
+  text('#sample', windows[freq] + ' · ' + rows.length + ' 期');
+  html('#bar', counts.map((n,i) => n ? '<i style="flex:'+ n +';background:'+moods[i][2]+'"></i>' : '').join(''));
+  html('#keys', moods.map((m,i) => '<div style="--swatch:'+ m[2] +'"><i></i>'+ m[1] +'<b>'+ counts[i] +'</b></div>').join(''));
+}
+
+function chart() {
+  const width = $('.plot').clientWidth, height = $('.plot').clientHeight;
+  const small = width < 570;
+  const left = showIndex ? (small ? 26 : 37) : 12;
+  const right = width - (showPrice ? (small ? 43 : 70) : 13);
+  const bottom = height - 32, top = 17;
+  const values = rows.map(p => p.usd);
+  const min = Math.min(...values), max = Math.max(...values);
+  const unit = Math.max((max-min)/4, max*.006);
+  const power = 10 ** Math.floor(Math.log10(unit));
+  const step = [1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10].find(x => x*power >= unit) * power;
+  const low = Math.max(0, Math.floor(((min+max)/2 - 2.5*step)/step + .5) * step);
+  const space = (right-left)/rows.length;
+  const pad = type === 'bars' && showIndex ? space/2 : 0;
+  const x = i => left + pad + (right-left-2*pad)*i/(rows.length-1);
+  const y = score => bottom - (bottom-top)*score/100;
+  const yPrice = price => y((price-low)*20/step);
+  graph = {x, y, yPrice, left, right, top, bottom, width};
+  let svg = '<defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#2e77f2" stop-opacity=".16"/>' +
+    '<stop offset="1" stop-color="#2e77f2" stop-opacity=".015"/></linearGradient></defs>';
+  const tick = (x,y,anchor,s) => '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="currentColor">'+s+'</text>';
+  for (let i=0; i<=5; i++) {
+    const height = y(i*20), usd = low + i*step;
+    svg += '<path d="M'+left+' '+height+'H'+right+'" stroke="#e2e9f1" '+(i ? 'stroke-dasharray="4 4"' : '')+'/>';
+    if (showIndex) svg += tick(left-10, height+4, 'end', i*20);
+    if (showPrice) svg += tick(right+9, height+4, 'start', small ? decimal(usd/1000)+'k' : usd.toLocaleString('en-US'));
+  }
+  const labels = Math.min(rows.length, Math.max(3,Math.floor((right-left)/(small ? 74 : 107))+1));
+  for (let i=0; i<labels; i++) {
+    const j = Math.round((rows.length-1)*i/(labels-1)), date = rows[j].end;
+    const s = freq === 'day' ? date.slice(5) : freq === 'quarter' ? date.slice(0,4)+' Q'+Math.ceil(+date.slice(5,7)/3)
+      : freq === 'month' || small ? date.slice(0,7) : date;
+    svg += tick(Math.max(23, Math.min(width-22, x(j))), bottom+23, 'middle', s);
+  }
+  function line(key, toY, color) {
+    const points = rows.map((p,i) => x(i)+','+toY(p[key])).join(' ');
+    if (key === 'score') svg += '<polygon points="'+left+','+bottom+' '+points+' '+right+','+bottom+'" fill="url(#blue)"/>';
+    svg += '<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="'+ (small ? 1.9 : 2.5) +'" stroke-linecap="round" stroke-linejoin="round"/>';
+    rows.forEach((p,i) => {
+      if (space < 24 && i !== rows.length-1) return;
+      svg += dot(x(i),toY(p[key]),color,i === rows.length-1 ? 4.5 : 3.2);
+    });
+  }
+  if (showIndex && type === 'bars') {
+    rows.forEach((p,i) => {
+      const w = Math.min(38,space*.69);
+      svg += '<rect x="'+(x(i)-w/2)+'" y="'+y(p.score)+'" width="'+w+'" height="'+(bottom-y(p.score))+'" rx="1.6" fill="#4b8af0" opacity=".75"/>';
+    });
+  } else if (showIndex) line('score',y,'var(--blue)');
+  if (showPrice) line('usd',yPrice,'var(--orange)');
+  html('#chart', svg + '<g id="cursor"></g>');
+  for (const [id, show] of [['#showIndex',showIndex],['#showPrice',showPrice]]) $(id).setAttribute('aria-pressed', String(show));
+  active('#type', type);
+  inspect(pinned);
+}
+
+function dot(x,y,color,r) {
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="white" stroke-width="1.6" fill="'+ color +'"/>';
+}
+
+function inspect(i) {
+  const tip = $('#tooltip');
+  tip.hidden = i == null;
+  if (tip.hidden) return html('#cursor','');
+  const p = rows[i], {x,y,yPrice,top,bottom,width} = graph;
+  const pos = x(i);
+  html('#cursor', '<path d="M'+pos+' '+top+'V'+bottom+'" stroke="#899db8" stroke-dasharray="4 4"/>' +
+    (showIndex ? dot(pos,y(p.score),'var(--blue)',5) : '') + (showPrice ? dot(pos,yPrice(p.usd),'var(--orange)',5) : ''));
+  tip.innerHTML = '<span>'+ dates(p) +(p.partial ? ' · 进行中' : '')+'</span>' +
+    '<div>指数 · '+mood(p.score)[1]+'<b>'+p.score+'</b></div><div>BTC 价格<b>$'+money(p.usd)+'</b></div>' +
+    (p.days > 1 ? '<div>有效天数<b>'+p.count+' / '+p.days+'</b></div>' : '');
+  tip.style.top = (top+4)+'px';
+  tip.style.left = Math.max(0, Math.min(width-tip.offsetWidth, pos+tip.offsetWidth+15 > width ? pos-tip.offsetWidth-15 : pos+15))+'px';
+}
+
+function table() {
+  const total = Math.ceil(rows.length / pageSize);
+  const offset = page*pageSize;
+  html('#rows', rows.slice().reverse().slice(offset,offset+pageSize).map((p,j) => {
+    const i = rows.length-1-offset-j, m = mood(p.score);
+    return '<tr class="'+(i===pinned?'selected':'')+'"><td><button data-index="'+i+'" title="在图表中定位">'+ dates(p)+'</button>'+
+      (p.partial?' <small>进行中</small>':'')+'</td><td><span class="tag" style="'+tagStyle(m)+'">'+m[1]+'</span></td>'+
+      '<td>'+p.score+'</td><td class="'+changeClass(p.delta)+'">'+(i?signed(p.delta):'—')+'</td>'+
+      '<td>$'+money(p.usd)+'</td><td class="'+changeClass(p.pct)+'">'+(i?signed(p.pct)+'%':'—')+'</td>'+
+      '<td class="'+(p.days!==p.count?'incomplete':'')+'">'+p.count+' / '+p.days+'</td></tr>';
+  }).join(''));
+  text('#count','共 '+rows.length+' 期');
+  text('#page', (page+1)+' / '+total);
+  $('#prev').disabled = !page;
+  $('#next').disabled = page+1 === total;
+}
+
+function download() {
+  const lines = [['起始日 UTC','截止日 UTC','周期','状态','期末指数','期末情绪','BTC 收盘价 USD','指数日均值','日均情绪','BTC 日均价 USD','有效天数','已过天数']];
+  for (const p of rows) lines.push([p.start,p.end,freqNames[freq],p.partial?'进行中':'已结束',p.index,mood(p.index)[1],p.price,
+    p.meanIndex,mood(p.meanIndex)[1],p.meanPrice,p.count,p.days]);
+  const csv = '\uFEFF'+lines.map(row => row.join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{ type:'text/csv;charset=utf-8' }));
+  a.download = 'BTC-'+freq+'-'+data.asOf+'.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+
+function render() {
+  pinned = null;
+  page = 0;
+  $('#mode').hidden = freq === 'day';
+  active('#freq',freq);
+  active('#mode',mode);
+  rows = data.series[freq].periods.map(p => ({
+    ...p, score:means()?p.meanIndex:p.index, usd:means()?p.meanPrice:p.price
+  }));
+  rows.forEach((p,i) => {
+    if (!i) return;
+    p.delta = decimal(p.score - rows[i-1].score);
+    p.pct = decimal((p.usd/rows[i-1].usd-1)*100);
+  });
+  text('#window', windows[freq]);
+  text('#dates', rows[0].end + ' — ' + data.asOf);
+  text('#detailTitle',label());
+  cards();
+  chart();
+  table();
+}
+
+function pin(i) {
+  pinned = i;
+  if (i != null) page = Math.floor((rows.length-1-i)/pageSize);
+  inspect(pinned);
+  table();
+  text('#hint', pinned == null ? '点击图表固定读数' : '已固定 · ← → 逐期查看 · Esc 取消');
+}
+
+function bind() {
+  const plot = $('.plot');
+  for (const group of ['freq','mode','type']) {
+    $('#'+group).onclick = e => {
+      const key = e.target.closest('button')?.dataset.key;
+      if (!key) return;
+      if (group === 'type') { type = key; showIndex = true; chart(); return; }
+      if (group === 'freq') freq = key;
+      else mode = key;
+      text('#hint','点击图表固定读数');
+      if (location.protocol !== 'file:') history.replaceState(null,'','?freq='+freq+'&mode='+mode+location.hash);
+      render();
+    };
+  }
+  $('#showIndex').onclick = () => { showIndex = !showIndex; if (!showIndex) showPrice = true; chart(); };
+  $('#showPrice').onclick = () => { showPrice = !showPrice; if (!showPrice) showIndex = true; chart(); };
+  const nearest = event => {
+    const px = event.clientX - plot.getBoundingClientRect().left;
+    return Math.max(0,Math.min(rows.length-1,Math.round((px-graph.x(0))/(graph.x(1)-graph.x(0)))));
+  };
+  plot.onpointermove = e => { if (pinned == null && e.pointerType !== 'touch') inspect(nearest(e)); };
+  plot.onpointerleave = () => inspect(pinned);
+  plot.onclick = e => { const i = nearest(e); pin(pinned === i ? null : i); };
+  plot.onkeydown = e => {
+    if (e.key === 'Escape') pin(null);
+    if (['ArrowLeft','ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      pin(Math.max(0,Math.min(rows.length-1,(pinned ?? rows.length-1)+(e.key==='ArrowLeft'?-1:1))));
+    }
+  };
+  $('#rows').onclick = e => {
+    if (!e.target.matches('button')) return;
+    pin(+e.target.dataset.index);
+    plot.focus({preventScroll:true});
+    $('.chartPanel').scrollIntoView({block:'center'});
+  };
+  $('#download').onclick = download;
+  $('#prev').onclick = () => { page--; table(); };
+  $('#next').onclick = () => { page++; table(); };
+  new ResizeObserver(chart).observe(plot);
+  const links = [...document.querySelectorAll('nav a')];
+  const scroll = () => {
+    const atEnd = window.scrollY+window.innerHeight >= document.documentElement.scrollHeight-3;
+    const current = atEnd ? links.at(-1) : links.filter(a => $(a.hash).getBoundingClientRect().top <= 125).at(-1);
+    links.forEach(a => a.classList.toggle('current',a === current));
+  };
+  window.addEventListener('scroll',scroll,{passive:true});
+  if (links.some(a => a.hash === location.hash)) $(location.hash).scrollIntoView();
+  scroll();
+}
+
+async function init() {
+  const embedded = $('#embedded');
+  data = embedded ? JSON.parse(embedded.textContent) : await (await fetch('data/index.json',{cache:'no-cache'})).json();
+  text('#asOf',data.asOf);
+  const stale = Date.now()-Date.parse(data.asOf) > 51*3600000;
+  $('.updated').classList.toggle('stale',stale);
+  $('#notice').hidden = !stale;
+  if (stale) text('#notice','数据截至 '+data.asOf+' UTC，最新收盘数据尚未更新。'+(embedded?'离线文件仅包含生成时的记录。':''));
+  text('#coverage','每天北京时间 08:35 更新，12:35 复查。仅计算已收盘日。'+(data.missingIndex.length ?
+    '指数源缺少 '+data.missingIndex.join('、')+'，相关周期的两项均值都跳过该日，明细列出有效天数。' : '当前窗口内无缺失。'));
+  render();
+  bind();
+}
+init().catch(error => {
+  $('#notice').hidden = false;
+  $('.updated').classList.add('stale');
+  text('#notice','市场数据加载失败。请刷新页面，或使用项目根目录的单文件展示页。');
+  console.error(error);
+});
+</script>
+</body>
+</html>

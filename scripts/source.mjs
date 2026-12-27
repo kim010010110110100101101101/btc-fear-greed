@@ -1,0 +1,51 @@
+import { dateOf, shift, firstRequired } from './market.mjs';
+import { setTimeout as sleep } from 'node:timers/promises';
+
+async function getJSON(url) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(25000), headers: {
+        'User-Agent': 'btc-fear-greed/1.0', Accept: 'application/json'
+      } });
+      if (!res.ok) throw Error('HTTP ' + res.status + ' ' + url);
+      return await res.json();
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await sleep(1500 * 2 ** attempt);
+    }
+  }
+}
+
+function put(map, timestamp, value, start, end) {
+  const ms = Number(timestamp) * 1000;
+  if (!Number.isSafeInteger(ms)) throw Error('Bad timestamp');
+  const date = dateOf(ms);
+  if (date < start || date > end) return;
+  if (ms % 86400000 !== 0) throw Error('Expected UTC midnight: ' + timestamp);
+  if (map.has(date)) throw Error('Duplicate observation: ' + date);
+  if (value == null || String(value).trim() === '' || !Number.isFinite(Number(value))) throw Error('Bad value: ' + date);
+  map.set(date, Number(value));
+}
+
+export async function getScores(end, read = getJSON) {
+  const scores = new Map();
+  const response = await read('https://api.alternative.me/fng/?limit=0');
+  if (response.metadata?.error || !Array.isArray(response.data)) throw Error('Bad Alternative.me response');
+  const start = firstRequired(end);
+  for (const r of response.data) put(scores, r.timestamp, r.value, start, end);
+  return scores;
+}
+
+export async function getPrices(end, read = getJSON) {
+  const prices = new Map();
+  // The API accepts at most 300 candles and may return candles before the requested range.
+  for (let start = firstRequired(end); start <= end; start = shift(start, 290)) {
+    const next = shift(start, 290);
+    const stop = next > end ? shift(end, 1) : next;
+    const url = 'https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=' + start + '&end=' + stop;
+    const candles = await read(url);
+    if (!Array.isArray(candles)) throw Error('Bad Coinbase Exchange response');
+    for (const [timestamp, , , , close] of candles) put(prices, timestamp, close, start, shift(stop, -1));
+  }
+  return prices;
+}
