@@ -3,22 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="对照 CoinMarketCap 加密市场恐慌与贪婪指数和 Coinbase BTC/USD 收盘价，按日、周、月、季度查看历史走势并导出明细。">
-  <title>CMC 恐慌与贪婪指数 · BTC 市场观察</title>
+  <meta name="description" content="对照 CoinMarketCap 加密市场恐慌与贪婪指数和 Coinbase BTC/USD 收盘价，按日、周、月、季度查看历史走势并导出明细。" data-en="Compare the CoinMarketCap Crypto Fear &amp; Greed Index with Coinbase BTC/USD closes. Explore daily, weekly, monthly and quarterly trends and export the data.">
+  <title data-en="CMC Fear &amp; Greed Index · BTC Market Watch">CMC 恐慌与贪婪指数 · BTC 市场观察</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23f7931a' cx='16' cy='16' r='16'/%3E%3Ctext x='8' y='23' fill='white' font-size='21' font-weight='bold'%3E₿%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header>
   <div class="wrap top">
-    <a class="brand" href="#overview" aria-label="BTC 市场观察首页">
+    <a class="brand" href="#overview" aria-label="BTC 市场观察首页" data-en-label="BTC Market Watch home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#f7931a"/>
         <g fill="#fff" transform="rotate(14 16 16)"><path fill-rule="evenodd" d="M8 8h10q7 0 7 4.2 0 2.7-3.1 3.6Q26 16.4 26 20q0 5-8 5H8v-2.7h2q1 0 1-1v-9.6q0-1-1-1H8zm7 2.7v4.1h2q4 0 4-2.1t-4-2zm0 6.6v5h2q4.8 0 4.8-2.5T17 17.3z"/><path d="M13 5h2v4h-2zm4 0h2v4h-2zm-4 19h2v4h-2zm4 0h2v4h-2z"/></g>
-      </svg>BTC 市场观察
+      </svg><span data-en="BTC Market Watch">BTC 市场观察</span>
     </a>
-    <nav aria-label="页面导航"><a href="#overview" class="current">市场概览</a><a href="#history">历史明细</a><a href="#method">数据口径</a></nav>
-    <div class="updated"><i></i><span>数据截至</span> <time id="asOf"></time> UTC</div>
-    <a class="github" href="https://github.com/kim010010110110100101101101/btc-fear-greed" title="GitHub 仓库" aria-label="GitHub 仓库" target="_blank" rel="noopener">
+    <nav aria-label="页面导航" data-en-label="Page navigation">
+      <a href="#overview" data-en="Overview" class="current">市场概览</a>
+      <a href="#history" data-en="History">历史明细</a>
+      <a href="#method" data-en="Methodology">数据口径</a>
+    </nav>
+    <div class="updated"><i></i><span data-en="As of">数据截至</span> <time id="asOf"></time> UTC</div>
+    <button type="button" id="language" class="outline" aria-label="Switch to English" data-en-label="切换到中文">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.4" ry="8"/><path d="M2 10h16"/></svg>
+      <span data-en="中文">English</span>
+    </button>
+    <a class="github" href="https://github.com/kim010010110110100101101101/btc-fear-greed" title="GitHub 仓库" aria-label="GitHub 仓库" data-en-label="GitHub repository" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.83 0c2.22-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7z"/></svg>
     </a>
   </div>
@@ -26,86 +34,97 @@
 <main class="wrap" id="overview">
   <div id="notice" role="status">正在读取市场数据…</div>
   <div class="heading">
-    <h1>CMC 恐慌与贪婪指数</h1>
+    <h1 data-en="CMC Fear &amp; Greed Index">CMC 恐慌与贪婪指数</h1>
     <div class="options">
-      <div id="freq" role="group" aria-label="统计周期" class="switch">
-        <button data-key="day">日</button><button data-key="week">周</button><button data-key="month">月</button><button data-key="quarter">季</button>
+      <div id="freq" role="group" aria-label="统计周期" data-en-label="Frequency" class="switch">
+        <button data-key="day" data-en="D" aria-label="日" data-en-label="Daily" title="日">日</button>
+        <button data-key="week" data-en="W" aria-label="周" data-en-label="Weekly" title="周">周</button>
+        <button data-key="month" data-en="M" aria-label="月" data-en-label="Monthly" title="月">月</button>
+        <button data-key="quarter" data-en="Q" aria-label="季" data-en-label="Quarterly" title="季">季</button>
       </div>
-      <div id="mode" class="switch" role="group" aria-label="统计方式" hidden><button data-key="last">期末值</button><button data-key="mean">日均值</button></div>
+      <div id="mode" class="switch" role="group" aria-label="统计方式" data-en-label="Aggregation" hidden>
+        <button data-key="last" data-en="End" title="期末值" aria-label="期末值" data-en-label="Period end">期末值</button>
+        <button data-key="mean" data-en="Avg" title="日均值" aria-label="日均值" data-en-label="Daily average">日均值</button>
+      </div>
     </div>
   </div>
   <div class="cards">
     <section class="panel stat">
-      <div><h2 id="indexName">恐慌与贪婪指数</h2>
+      <div><h2 id="indexName" data-en="Fear &amp; Greed Index">恐慌与贪婪指数</h2>
         <div class="reading"><strong id="index">—</strong><span id="mood" class="tag"></span></div>
         <div class="comparison" id="indexChange"></div>
       </div>
       <svg id="gauge" viewBox="0 0 146 91" aria-hidden="true"></svg>
     </section>
     <section class="panel stat">
-      <div><h2 id="priceName">BTC 收盘价 <small>USD</small></h2>
+      <div><h2 id="priceName" data-en="BTC close (USD)">BTC 收盘价（USD）</h2>
         <div class="reading"><strong id="price">—</strong></div>
         <div class="comparison" id="priceChange"></div>
       </div>
       <svg id="spark" viewBox="0 0 150 80" aria-hidden="true"></svg>
     </section>
     <section class="panel distribution">
-      <div class="row"><h2>区间情绪分布</h2><span class="subtle" id="sample"></span></div>
+      <div class="row"><h2 data-en="Sentiment mix">区间情绪分布</h2><span class="subtle" id="sample"></span></div>
       <div id="bar"></div><div id="keys"></div>
     </section>
   </div>
   <section class="panel chartPanel">
-    <div class="row titleRow"><h2>指数与价格走势</h2>
+    <div class="row titleRow"><h2 data-en="Index vs. BTC">指数与价格走势</h2>
       <div class="range"><span id="window"></span><span id="dates"></span></div>
-      <div class="types switch" id="type" role="group" aria-label="指数图形">
-        <button data-key="line" aria-label="指数折线图" title="指数折线图"><svg viewBox="0 0 20 20"><path d="M2 15 7.5 9l4 3L18 4"/></svg></button>
-        <button data-key="bars" aria-label="指数柱形图" title="指数柱形图"><svg viewBox="0 0 20 20"><path d="M4 16v-5m6 5V4m6 12V8" stroke-width="3"/></svg></button>
+      <div class="types switch" id="type" role="group" aria-label="指数图形" data-en-label="Index chart type">
+        <button data-key="line" aria-label="指数折线图" title="指数折线图" data-en-label="Line chart"><svg viewBox="0 0 20 20"><path d="M2 15 7.5 9l4 3L18 4"/></svg></button>
+        <button data-key="bars" aria-label="指数柱形图" title="指数柱形图" data-en-label="Bar chart"><svg viewBox="0 0 20 20"><path d="M4 16v-5m6 5V4m6 12V8" stroke-width="3"/></svg></button>
       </div>
     </div>
     <div class="row legend">
-      <button id="showIndex" aria-pressed="true"><i></i>CMC 恐慌与贪婪指数<span>左轴</span></button>
-      <button id="showPrice" aria-pressed="true"><i></i>BTC 价格<span>右轴 · USD</span></button>
+      <button id="showIndex" aria-pressed="true"><i></i><span data-en="CMC Fear &amp; Greed">CMC 恐慌与贪婪指数</span><span data-en="Left axis">左轴</span></button>
+      <button id="showPrice" aria-pressed="true"><i></i><span data-en="BTC price">BTC 价格</span><span data-en="Right axis · USD">右轴 · USD</span></button>
     </div>
-    <div class="plot" tabindex="0" role="group" aria-label="对照图，左右键逐期查看，Esc 取消固定">
+    <div class="plot" tabindex="0" role="group" aria-label="对照图，左右键逐期查看，Esc 取消固定" data-en-label="Comparison chart. Use the left and right arrows to browse periods and Esc to unpin.">
       <svg id="chart" width="100%" height="100%" aria-hidden="true"></svg>
       <div id="tooltip" hidden></div>
     </div>
     <div class="row footnote">
-      <span>数据来源　<a href="https://coinmarketcap.com/charts/fear-and-greed-index/" target="_blank" rel="noopener">CoinMarketCap</a> · <a href="https://exchange.coinbase.com/trade/BTC-USD" target="_blank" rel="noopener">Coinbase Exchange</a></span>
-      <span id="hint">点击图表固定读数</span>
+      <span><span data-en="Sources">数据来源</span>　<a href="https://coinmarketcap.com/charts/fear-and-greed-index/" target="_blank" rel="noopener">CoinMarketCap</a> · <a href="https://exchange.coinbase.com/trade/BTC-USD" target="_blank" rel="noopener">Coinbase Exchange</a></span>
+      <span id="hint"></span>
     </div>
   </section>
 
   <section class="panel" id="history">
-    <div class="row"><h2>历史明细</h2><span id="detailTitle" class="subtle"></span>
-      <button id="download" class="outline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出 CSV</button>
+    <div class="row"><h2 data-en="History">历史明细</h2><span id="detailTitle" class="subtle"></span>
+      <button id="download" class="outline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span data-en="Export CSV">导出 CSV</span></button>
     </div>
     <div class="scroll">
       <table>
-        <thead><tr><th>日期（UTC）</th><th>情绪</th><th>CMC 指数</th><th>指数变化</th><th>BTC 价格（USD）</th><th>价格涨跌幅</th><th>有效天数</th></tr></thead>
+        <thead><tr><th data-en="Date (UTC)">日期（UTC）</th><th data-en="Sentiment">情绪</th><th data-en="CMC index">CMC 指数</th><th data-en="Change (pts)">指数变化</th><th data-en="BTC price (USD)">BTC 价格（USD）</th><th data-en="Price change">价格涨跌幅</th><th data-en="Days covered">有效天数</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <div class="row pager"><span id="count"></span><button class="outline" id="prev">上一页</button><span id="page"></span><button class="outline" id="next">下一页</button></div>
+    <div class="row pager"><span id="count"></span><button class="outline" id="prev" data-en="Previous">上一页</button><span id="page"></span><button class="outline" id="next" data-en="Next">下一页</button></div>
   </section>
 
   <section class="panel" id="method">
-    <h2>数据口径</h2>
+    <h2 data-en="Methodology">数据口径</h2>
     <dl>
-      <dt>指数和价格</dt>
-      <dd><a href="https://coinmarketcap.com/charts/fear-and-greed-index/" target="_blank" rel="noopener">CoinMarketCap（CMC）恐慌与贪婪指数</a>衡量整个加密市场的情绪。按同一 UTC 日期将 CMC 历史日值与 <a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles" target="_blank" rel="noopener">Coinbase Exchange</a> 的 BTC/USD 日收盘价配对。当天实时指数不计入统计，读数可能与 CMC 实时页面不同。</dd>
-      <dt>统计范围</dt>
-      <dd>日线近 3 个月，周线近 1 年，月线和季线近 3 年。按期末日期筛选，包含边界日。每周从周一开始，按自然月和自然季度分组。进行中的周期统计至最后一个已收盘日。</dd>
-      <dt>计算方式</dt>
-      <dd>期末值取该期最后一个已收盘日的指数和价格。日均值取该期配对日期的算术平均。变动与上一期同口径数值比较。情绪分布按当前窗口的各期读数计数。</dd>
-      <dt>情绪分档</dt>
-      <dd>CMC 指数范围为 0 至 100。低于 20 为极度恐慌，达到 20、40、60、80 时依次进入恐慌、中性、贪婪、极度贪婪。周期日均值也按相同边界分档。</dd>
-      <dt>更新与缺口</dt>
-      <dd id="coverage"></dd>
+      <dt data-en="Index and price">指数和价格</dt>
+      <dd><a href="https://coinmarketcap.com/charts/fear-and-greed-index/" target="_blank" rel="noopener" data-en="CoinMarketCap’s Crypto Fear &amp; Greed Index">CoinMarketCap（CMC）恐慌与贪婪指数</a><span data-en=" measures sentiment across the crypto market. Each historical score is paired with the BTC/USD daily close on ">衡量整个加密市场的情绪。按同一 UTC 日期将 CMC 历史日值与 </span><a href="https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles" target="_blank" rel="noopener">Coinbase Exchange</a><span data-en=" for the same UTC date. Today’s live CMC reading is excluded until the day closes."> 的 BTC/USD 日收盘价配对。当天实时指数不计入统计，读数可能与 CMC 实时页面不同。</span></dd>
+      <dt data-en="Time windows">统计范围</dt>
+      <dd data-en="Daily data covers 3 months, weekly data 1 year, and monthly and quarterly data 3 years. Periods ending on or after the cutoff are included. Weeks start on Monday. Months and quarters follow the calendar. An open period runs through the latest completed UTC day.">日线近 3 个月，周线近 1 年，月线和季线近 3 年。按期末日期筛选，包含边界日。每周从周一开始，按自然月和自然季度分组。进行中的周期统计至最后一个已收盘日。</dd>
+      <dt data-en="Calculations">计算方式</dt>
+      <dd data-en="End uses the last completed day in each period. Avg takes the arithmetic mean of the daily scores and closing prices separately. Changes compare the same measure across consecutive periods. The sentiment mix counts periods in each band.">期末值取该期最后一个已收盘日的指数和价格。日均值取该期配对日期的算术平均。变动与上一期同口径数值比较。情绪分布按当前窗口的各期读数计数。</dd>
+      <dt data-en="Sentiment bands">情绪分档</dt>
+      <dd data-en="The index ranges from 0 to 100. Scores below 20 indicate Extreme Fear. Fear starts at 20, Neutral at 40, Greed at 60 and Extreme Greed at 80. The same thresholds apply to averages.">CMC 指数范围为 0 至 100。低于 20 为极度恐慌，达到 20、40、60、80 时依次进入恐慌、中性、贪婪、极度贪婪。周期日均值也按相同边界分档。</dd>
+      <dt data-en="Updates and gaps">更新与缺口</dt>
+      <dd id="coverage" data-en="Updates run daily at 00:35 and 04:35 UTC. If any day lacks a CMC score or BTC close, the dashboard keeps the last complete snapshot.">每天北京时间 08:35 更新，12:35 复查。所有日期均须有 CMC 指数和 BTC 收盘价，缺少任一数据时保留上次完整结果。</dd>
     </dl>
   </section>
 </main>
-<footer class="wrap"><span>BTC 市场观察 · 仅供数据研究，不构成投资建议</span><a href="#overview">返回顶部 ↑</a></footer>
+<footer class="wrap">
+  <span data-en="BTC Market Watch · For research only. No investment advice.">BTC 市场观察 · 仅供数据研究，不构成投资建议</span>
+  <a id="guide" href="https://github.com/kim010010110110100101101101/btc-fear-greed/blob/main/README.md" data-en="Documentation" target="_blank" rel="noopener">项目文档</a>
+  <a href="#overview" data-en="Back to top ↑">返回顶部 ↑</a>
+</footer>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -6,26 +6,29 @@ const money = value => value.toLocaleString('en-US', { minimumFractionDigits:2, 
 const decimal = value => Number(value.toFixed(2));
 const signed = value => (value > 0 ? '+' : '') + value;
 const changeClass = n => n > 0 ? 'pos' : n < 0 ? 'neg' : '';
-const freqNames = {day:'日',week:'周',month:'月',quarter:'季'};
-const windows = {day:'近 3 个月',week:'近 1 年',month:'近 3 年',quarter:'近 3 年'};
+let lang = initialLanguage(location.search);
+let t = messages[lang];
 const moods = [
-  [0,  '极度恐慌', '#ee605b', '#c94037', '#ffedeb'],
-  [20, '恐慌', '#fb9c4f', '#b85a12', '#fff1e5'],
-  [40, '中性', '#f4c84e', '#956c00', '#fff7db'],
-  [60, '贪婪', '#79c6a6', '#168063', '#e7f8f1'],
-  [80, '极度贪婪', '#11aa87', '#08785d', '#def8ef']
+  [0,  '#ee605b', '#c94037', '#ffedeb'],
+  [20, '#fb9c4f', '#b85a12', '#fff1e5'],
+  [40, '#f4c84e', '#956c00', '#fff7db'],
+  [60, '#79c6a6', '#168063', '#e7f8f1'],
+  [80, '#11aa87', '#08785d', '#def8ef']
 ];
 const mood = value => moods.findLast(([start]) => value >= start);
-const tagStyle = m => '--color:' + m[3] + ';--tint:' + m[4];
+const moodName = m => t.moods[moods.indexOf(m)];
+const tagStyle = m => '--color:' + m[2] + ';--tint:' + m[3];
 const pageSize = 10;
 const params = new URLSearchParams(location.search);
-let freq = Object.hasOwn(freqNames, params.get('freq')) ? params.get('freq') : 'day';
+let freq = Object.hasOwn(t.freq, params.get('freq')) ? params.get('freq') : 'day';
 let mode = params.get('mode') === 'mean' ? 'mean' : 'last';
 let type = 'line', showIndex = true, showPrice = true;
 let data, rows, page = 0, pinned = null, graph;
 const means = () => freq !== 'day' && mode === 'mean';
-const label = () => freqNames[freq] + '线 · ' + (means() ? '日均值' : '期末值');
-const dates = p => p.start === p.end ? p.end : p.start + ' – ' + p.end;
+const dates = p => (p.start === p.end ? '' : formatDate(p.start,lang) + ' – ') + formatDate(p.end,lang);
+const saveView = () => {
+  if (location.protocol !== 'file:') history.replaceState(null,'',viewURL(location.href,lang,freq,mode));
+};
 
 function active(id, key) {
   for (const b of $(id).children) b.setAttribute('aria-pressed', String(b.dataset.key === key));
@@ -34,7 +37,7 @@ function active(id, key) {
 function gauge(score) {
   const point = (v, radius) => [73 - radius * Math.cos(Math.PI*v/100), 74 - radius * Math.sin(Math.PI*v/100)];
   let svg = '';
-  moods.forEach(([start,,color]) => {
+  moods.forEach(([start,color]) => {
     svg += '<path d="M' + point(start+.8,61) + ' A61 61 0 0 1 ' + point(start+19.2,61) +
       '" stroke="' + color + '" stroke-width="13" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="76 24" stroke-dashoffset="-12"/>';
   });
@@ -57,22 +60,21 @@ function sparkline() {
 
 function cards() {
   const p = rows.at(-1), m = mood(p.score);
-  const prefix = p.partial ? '本' + freqNames[freq] + '至今 · ' : '';
-  const vs = freq === 'day' ? '较前日' : '较上' + freqNames[freq];
-  text('#indexName', prefix + (means() ? '指数均值' : p.partial ? '指数' : '恐慌与贪婪指数'));
+  const [indexName,priceName,vs] = t.cardNames(freq,p.partial,means());
+  text('#indexName', indexName);
   text('#index', p.score);
-  text('#mood', m[1]);
+  text('#mood', moodName(m));
   $('#mood').style.cssText = tagStyle(m);
   html('#gauge', gauge(p.score));
-  html('#indexChange', vs + '<b class="' + changeClass(p.delta) + '">' + (p.delta ? signed(p.delta)+' 点' : '持平') + '</b>');
-  html('#priceName', prefix + (means() ? 'BTC 均价' : 'BTC 收盘价') + (prefix ? '' : ' <small>USD</small>'));
+  html('#indexChange', vs + '<b class="' + changeClass(p.delta) + '">' + t.delta(p.delta) + '</b>');
+  html('#priceName', priceName + (p.partial ? '' : ' <small>USD</small>'));
   text('#price', '$' + money(p.usd));
   html('#priceChange', vs + '<b class="' + changeClass(p.pct) + '">' + signed(p.pct) + '%</b>');
   html('#spark', sparkline());
   const counts = moods.map(m => rows.filter(r => mood(r.score) === m).length);
-  text('#sample', windows[freq] + ' · ' + rows.length + ' 期');
-  html('#bar', counts.map((n,i) => n ? '<i style="flex:'+ n +';background:'+moods[i][2]+'"></i>' : '').join(''));
-  html('#keys', moods.map((m,i) => '<div style="--swatch:'+ m[2] +'"><i></i>'+ m[1] +'<b>'+ counts[i] +'</b></div>').join(''));
+  text('#sample', t.windows[freq] + ' · ' + t.periodCount(rows.length));
+  html('#bar', counts.map((n,i) => n ? '<i style="flex:'+ n +';background:'+moods[i][1]+'"></i>' : '').join(''));
+  html('#keys', moods.map((m,i) => '<div style="--swatch:'+ m[1] +'"><i></i>'+ moodName(m) +'<b>'+ counts[i] +'</b></div>').join(''));
 }
 
 function chart() {
@@ -105,8 +107,7 @@ function chart() {
   const labels = Math.min(rows.length, Math.max(3,Math.floor((right-left)/(small ? 74 : 107))+1));
   for (let i=0; i<labels; i++) {
     const j = Math.round((rows.length-1)*i/(labels-1)), date = rows[j].end;
-    const s = freq === 'day' ? date.slice(5) : freq === 'quarter' ? date.slice(0,4)+' Q'+Math.ceil(+date.slice(5,7)/3)
-      : freq === 'month' || small ? date.slice(0,7) : date;
+    const s = axisDate(date,lang,freq,small);
     svg += tick(Math.max(23, Math.min(width-22, x(j))), bottom+23, 'middle', s);
   }
   function line(key, toY, color) {
@@ -143,9 +144,9 @@ function inspect(i) {
   const pos = x(i);
   html('#cursor', '<path d="M'+pos+' '+top+'V'+bottom+'" stroke="#899db8" stroke-dasharray="4 4"/>' +
     (showIndex ? dot(pos,y(p.score),'var(--blue)',5) : '') + (showPrice ? dot(pos,yPrice(p.usd),'var(--orange)',5) : ''));
-  tip.innerHTML = '<span>'+ dates(p) +(p.partial ? ' · 进行中' : '')+'</span>' +
-    '<div>指数 · '+mood(p.score)[1]+'<b>'+p.score+'</b></div><div>BTC 价格<b>$'+money(p.usd)+'</b></div>' +
-    (p.days > 1 ? '<div>有效天数<b>'+p.count+' / '+p.days+'</b></div>' : '');
+  tip.innerHTML = '<span>'+ dates(p) +(p.partial ? ' · '+t.ongoing : '')+'</span>' +
+    '<div>'+t.index+' · '+moodName(mood(p.score))+'<b>'+p.score+'</b></div><div>'+t.price+'<b>$'+money(p.usd)+'</b></div>' +
+    (p.days > 1 ? '<div>'+t.days+'<b>'+p.count+' / '+p.days+'</b></div>' : '');
   tip.style.top = (top+4)+'px';
   tip.style.left = Math.max(0, Math.min(width-tip.offsetWidth, pos+tip.offsetWidth+15 > width ? pos-tip.offsetWidth-15 : pos+15))+'px';
 }
@@ -155,33 +156,31 @@ function table() {
   const offset = page*pageSize;
   html('#rows', rows.slice().reverse().slice(offset,offset+pageSize).map((p,j) => {
     const i = rows.length-1-offset-j, m = mood(p.score);
-    return '<tr class="'+(i===pinned?'selected':'')+'"><td><button data-index="'+i+'" title="在图表中定位">'+ dates(p)+'</button>'+
-      (p.partial?' <small>进行中</small>':'')+'</td><td><span class="tag" style="'+tagStyle(m)+'">'+m[1]+'</span></td>'+
+    return '<tr class="'+(i===pinned?'selected':'')+'"><td><button data-index="'+i+'" title="'+t.showPoint+'">'+ dates(p)+'</button>'+
+      (p.partial?' <small>'+t.ongoing+'</small>':'')+'</td><td><span class="tag" style="'+tagStyle(m)+'">'+moodName(m)+'</span></td>'+
       '<td>'+p.score+'</td><td class="'+changeClass(p.delta)+'">'+(i?signed(p.delta):'—')+'</td>'+
       '<td>$'+money(p.usd)+'</td><td class="'+changeClass(p.pct)+'">'+(i?signed(p.pct)+'%':'—')+'</td>'+
       '<td class="'+(p.days!==p.count?'incomplete':'')+'">'+p.count+' / '+p.days+'</td></tr>';
   }).join(''));
-  text('#count','共 '+rows.length+' 期');
+  text('#count',t.total(rows.length));
   text('#page', (page+1)+' / '+total);
   $('#prev').disabled = !page;
   $('#next').disabled = page+1 === total;
 }
 
 function download() {
-  const lines = [['起始日 UTC','截止日 UTC','周期','状态','CoinMarketCap 期末指数','期末情绪','BTC 收盘价 USD','CoinMarketCap 指数日均值','日均情绪','BTC 日均价 USD','有效天数','已过天数']];
-  for (const p of rows) lines.push([p.start,p.end,freqNames[freq],p.partial?'进行中':'已结束',p.index,mood(p.index)[1],p.price,
-    p.meanIndex,mood(p.meanIndex)[1],p.meanPrice,p.count,p.days]);
+  const lines = [t.csv];
+  for (const p of rows) lines.push([p.start,p.end,t.freq[freq],p.partial?t.ongoing:t.complete,p.index,moodName(mood(p.index)),p.price,
+    p.meanIndex,moodName(mood(p.meanIndex)),p.meanPrice,p.count,p.days]);
   const csv = '\uFEFF'+lines.map(row => row.join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv],{ type:'text/csv;charset=utf-8' }));
-  a.download = 'BTC-CMC-'+freq+'-'+data.asOf+'.csv';
+  a.download = 'BTC-CMC-'+freq+'-'+data.asOf+(lang === 'en' ? '-en' : '')+'.csv';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 
 function render() {
-  pinned = null;
-  page = 0;
   $('#mode').hidden = freq === 'day';
   active('#freq',freq);
   active('#mode',mode);
@@ -193,9 +192,10 @@ function render() {
     p.delta = decimal(p.score - rows[i-1].score);
     p.pct = decimal((p.usd/rows[i-1].usd-1)*100);
   });
-  text('#window', windows[freq]);
-  text('#dates', rows[0].end + ' — ' + data.asOf);
-  text('#detailTitle',label());
+  text('#window', t.windows[freq]);
+  text('#dates', formatDate(rows[0].end,lang) + ' — ' + formatDate(data.asOf,lang));
+  text('#detailTitle',t.label(t.freq[freq],means()));
+  text('#hint',pinned == null ? t.hint : t.pinned);
   cards();
   chart();
   table();
@@ -206,7 +206,7 @@ function pin(i) {
   if (i != null) page = Math.floor((rows.length-1-i)/pageSize);
   inspect(pinned);
   table();
-  text('#hint', pinned == null ? '点击图表固定读数' : '已固定 · ← → 逐期查看 · Esc 取消');
+  text('#hint', pinned == null ? t.hint : t.pinned);
 }
 
 function bind() {
@@ -218,8 +218,9 @@ function bind() {
       if (group === 'type') { type = key; showIndex = true; chart(); return; }
       if (group === 'freq') freq = key;
       else mode = key;
-      text('#hint','点击图表固定读数');
-      if (location.protocol !== 'file:') history.replaceState(null,'','?freq='+freq+'&mode='+mode+location.hash);
+      pinned = null;
+      page = 0;
+      saveView();
       render();
     };
   }
@@ -260,22 +261,40 @@ function bind() {
   scroll();
 }
 
-async function init() {
-  const embedded = $('#embedded');
-  data = embedded ? JSON.parse(embedded.textContent) : await (await fetch('data/index.json',{cache:'no-cache'})).json();
-  if (data.indexSource !== 'CoinMarketCap') throw Error('Expected CoinMarketCap index data');
-  text('#asOf',data.asOf);
+function showLanguage() {
+  translatePage(lang);
+  if (!data) {
+    text('#notice',data === null ? t.error : t.loading);
+    return;
+  }
+  const date = formatDate(data.asOf,lang);
+  text('#asOf',date);
+  $('#asOf').dateTime = data.asOf;
   const stale = Date.now()-Date.parse(data.asOf) > 51*3600000;
   $('.updated').classList.toggle('stale',stale);
   $('#notice').hidden = !stale;
-  if (stale) text('#notice','数据截至 '+data.asOf+' UTC，最新收盘数据尚未更新。'+(embedded?'离线文件仅包含生成时的记录。':''));
-  text('#coverage','每天北京时间 08:35 更新，12:35 复查。所有日期均须有 CMC 指数和 BTC 收盘价，缺少任一数据时保留上次完整结果。');
+  text('#notice',stale ? t.stale(date) + ($('#embedded') ? t.snapshot : '') : '');
   render();
+}
+
+async function init() {
+  $('#language').onclick = () => {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    t = messages[lang];
+    saveView();
+    showLanguage();
+  };
+  showLanguage();
+  const embedded = $('#embedded');
+  data = embedded ? JSON.parse(embedded.textContent) : await (await fetch('data/index.json',{cache:'no-cache'})).json();
+  if (data.indexSource !== 'CoinMarketCap') throw Error('Expected CoinMarketCap index data');
+  showLanguage();
   bind();
 }
 init().catch(error => {
+  data = null;
   $('#notice').hidden = false;
   $('.updated').classList.add('stale');
-  text('#notice','市场数据加载失败。请刷新页面，或使用项目根目录的单文件展示页。');
+  text('#notice',t.error);
   console.error(error);
 });

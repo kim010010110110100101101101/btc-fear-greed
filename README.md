@@ -1,5 +1,7 @@
 # CoinMarketCap 恐慌与贪婪指数与 BTC 价格
 
+**简体中文** · [English](README.en.md)
+
 [打开在线页面](https://kim010010110110100101101101.github.io/btc-fear-greed/) · [下载单文件离线版](https://github.com/kim010010110110100101101101/btc-fear-greed/raw/refs/heads/main/BTC恐慌与贪婪指数_展示页.html) · [查看 JSON](docs/data/index.json) · [更新记录](https://github.com/kim010010110110100101101101/btc-fear-greed/actions/workflows/pages.yml)
 
 按 UTC 日期对齐 [CoinMarketCap（CMC）恐慌与贪婪指数](https://coinmarketcap.com/charts/fear-and-greed-index/) 和 [Coinbase Exchange BTC/USD](https://exchange.coinbase.com/trade/BTC-USD) 当日收盘价。CMC 指数衡量整个加密市场的情绪，综合主要币种的价格动量、BTC 和 ETH 隐含波动率、期权看跌看涨比率、稳定币供应比率及平台数据。全部历史统计统一使用 CMC 日值。在线页与离线版都支持切换周期、查看历史明细、导出 CSV。仅供数据研究，不构成投资建议。
@@ -26,6 +28,10 @@
 - **存储** 每次更新在内存中读取完整计算范围。只将四个滚动窗口的结果写入 `docs/data/index.json` 和离线 HTML，旧版本仍可在 Git 提交历史中查阅。CSV 导出当前周期的全部期数，包括期末值、日均值和有效天数。
 
 ## 使用
+
+网页和离线版默认显示简体中文。点击右上角的 **English** 切换到英文，点击 **中文** 切回。切换时保留周期、统计方式、图表类型、固定读数和明细页码。在线版可直接分享[英文页面](https://kim010010110110100101101101.github.io/btc-fear-greed/?lang=en)，离线版重新打开时默认显示中文。
+
+CSV 的列名、周期、状态和情绪标签跟随页面语言。日期统一使用 `YYYY-MM-DD`（UTC），两种语言下的数值完全相同。
 
 点击图例显示或隐藏序列。点击图表或明细日期固定读数，用左右方向键逐期查看，按 Esc 退出。离线版下载后可直接双击打开，内容以生成时为准。页面预览图为静态示例。
 
