@@ -24,6 +24,7 @@ let freq = Object.hasOwn(t.freq, params.get('freq')) ? params.get('freq') : 'day
 let mode = params.get('mode') === 'mean' ? 'mean' : 'last';
 let type = 'line', showIndex = true, showPrice = true;
 let data, rows, page = 0, pinned = null, graph;
+let renderBacktest;
 const means = () => freq !== 'day' && mode === 'mean';
 const dates = p => (p.start === p.end ? '' : formatDate(p.start,lang) + ' – ') + formatDate(p.end,lang);
 const saveView = () => {
@@ -275,6 +276,7 @@ function showLanguage() {
   $('#notice').hidden = !stale;
   text('#notice',stale ? t.stale(date) + ($('#embedded') ? t.snapshot : '') : '');
   render();
+  renderBacktest?.();
 }
 
 async function init() {
@@ -288,6 +290,7 @@ async function init() {
   const embedded = $('#embedded');
   data = embedded ? JSON.parse(embedded.textContent) : await (await fetch('data/index.json',{cache:'no-cache'})).json();
   if (data.indexSource !== 'CoinMarketCap') throw Error('Expected CoinMarketCap index data');
+  renderBacktest = setupBacktest(data);
   showLanguage();
   bind();
 }

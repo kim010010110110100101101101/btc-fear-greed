@@ -19,6 +19,15 @@ The [main page](https://kim010010110110100101101101.github.io/btc-fear-greed/) a
 - **Export CSV** includes every period in the selected window. Headers, frequency, status and sentiment labels follow the selected language. Both versions use UTC dates in `YYYY-MM-DD` format and identical numeric values.
 - Open the downloaded HTML file directly in a browser. It contains the data, styles and both languages. Reopening the file starts in Chinese. Download a new copy to get a newer snapshot.
 
+## [BTC strategy backtest](https://kim010010110110100101101101.github.io/btc-fear-greed/?lang=en#backtest)
+
+Both dashboards support integer leverage from 1× to 100×. The default is 5×. Use the slider or enter a value. Select **Set long and short separately** to adjust each side independently. Each direction uses its own remaining equity for a single position at a time. Select **Long** or **Short** to inspect the comparison tables and individual trades.
+
+- **Index exit** defaults to entering below 20 and exiting at 64 or above. You can also enter at a high score and exit at a lower one. A stop measures the adverse BTC price move from entry. Zero disables it. At 5× leverage, a stop filled at 5% costs 25.5% of margin including the default fees.
+- **Fixed days** defaults to going long below 16 and short at 86 or above for seven days. Liquidations still apply with no price stop. Regular entries ignore the index.
+- **Execution** uses the next UTC close after a signal. The default requires a fresh threshold crossing. Disable that option to allow reentry while the condition persists. Win rates and average trade returns include only closed positions. Total return includes the estimated net value of an open position at the last close.
+- **Risk model** uses linear contracts, reserves 0.10% of entry notional for round-trip costs and estimates liquidation at 0.5% maintenance margin on current notional. The first stop or liquidation level hit during the day takes priority over a closing order. Gaps fill at the open. Coinbase spot candles approximate intraday prices. Exchange mark prices and margin rules can differ. Funding, liquidation fees and extra slippage are excluded.
+
 ## Data windows
 
 The dashboard uses the same [rolling windows as etf-national-team](https://github.com/kim010010110110100101101101/etf-national-team/blob/main/docs/assets/history.js).
@@ -57,7 +66,7 @@ The update reads historical daily scores from [CMC’s public chart](https://coi
 
 The build checks sources, UTC dates, score and price ranges, duplicates and coverage. If either series has a gap, a source fails or tests fail, the last successful deployment remains available. The page warns when data falls behind.
 
-Full daily inputs stay in memory during the refresh. Only the four rolling windows are saved to `docs/data/index.json` and the standalone HTML file. Git history retains older snapshots. The JSON fields `indexSource` and `priceSource` identify the providers. Each of `series.day`, `series.week`, `series.month` and `series.quarter` contains a `cutoff` and a `periods` array.
+The JSON and offline HTML contain the four rolling windows and a `backtest` array. It starts on the first day of the quarter containing the three-year cutoff and ends on the last completed UTC date. Each row contains the UTC date, CMC score and BTC/USD open, high, low and close in that order. Git history retains older snapshots. The JSON fields `indexSource` and `priceSource` identify the providers. Each of `series.day`, `series.week`, `series.month` and `series.quarter` contains a `cutoff` and a `periods` array.
 
 | Fields | Meaning |
 | --- | --- |

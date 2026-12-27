@@ -50,8 +50,8 @@ export async function getScores(end, read = getJSON) {
   return scores;
 }
 
-export async function getPrices(end, read = getJSON) {
-  const prices = new Map();
+export async function getCandles(end, read = getJSON) {
+  const bars = new Map();
   // The API accepts at most 300 candles and may return candles before the requested range.
   for (let start = firstRequired(end); start <= end; start = shift(start, 290)) {
     const next = shift(start, 290);
@@ -59,7 +59,13 @@ export async function getPrices(end, read = getJSON) {
     const url = 'https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=' + start + '&end=' + stop;
     const candles = await read(url);
     if (!Array.isArray(candles)) throw Error('Bad Coinbase Exchange response');
-    for (const [timestamp, , , , close] of candles) put(prices, timestamp, close, start, shift(stop, -1));
+    for (const [timestamp, low, high, open, close] of candles) {
+      const date = dateOf(timestamp * 1000);
+      if (date < start || date >= stop) continue;
+      if (!Number.isSafeInteger(timestamp) || timestamp % 86400 || bars.has(date))
+        throw Error('Invalid or duplicate Coinbase timestamp: ' + timestamp);
+      bars.set(date, [open, high, low, close]);
+    }
   }
-  return prices;
+  return bars;
 }

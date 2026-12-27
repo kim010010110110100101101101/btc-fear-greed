@@ -257,3 +257,115 @@ html:lang(en) .footnote { flex-wrap:wrap; row-gap:4px }
   html:lang(en) .brand { font-size:15px }
   html:lang(en) .comparison { font-size:10px }
 }
+
+/* Strategy simulator */
+.bt-head,.bt-tools,.bt-meta,.bt-result .row { flex-wrap:wrap }
+.bt-head .switch { margin-left:auto }
+#backtest .switch button { min-width:54px; padding-inline:12px; font-size:13px }
+.bt-layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:26px; margin:20px 0; align-items:start }
+#btInputs,.bt-stack { display:grid; gap:12px }
+#btInputs { background:#f6f8fc; border:1px solid var(--line); border-radius:12px; padding:18px; font-size:13px; color:#425776 }
+#btInputs select,#btInputs input { accent-color:var(--accent); font:inherit; margin:0; cursor:pointer }
+#btInputs select,#btInputs input[type=number] { color:var(--ink); border:1px solid #ced9e8; border-radius:7px; background:white; padding:7px }
+#btInputs select { display:block; width:100%; margin-top:5px }
+#btInputs input[type=number] { width:72px; color:var(--accent); font-weight:650; text-align:center; cursor:text }
+#btInputs input[type=range] { display:block; width:100%; height:21px }
+#btInputs input[type=checkbox] { width:15px; height:15px }
+#btInputs label:has(input[type=checkbox]) { display:flex; gap:8px; align-items:center; cursor:pointer }
+#btInputs :focus-visible { outline:2px solid #81b1fc; outline-offset:2px }
+.bt-label,.bt-meta { display:flex; align-items:center; justify-content:space-between; gap:4px 12px }
+.bt-label output,.bt-lev .bt-label span { font-size:15px; color:var(--accent); font-weight:650 }
+.bt-lev { border-top:1px solid #dce5f1; padding-top:14px; gap:8px }
+#btSummary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.bt-result { border:1px solid var(--line); border-radius:12px; padding:16px; font-size:12px; color:#596e89 }
+.bt-result .row { gap:4px 8px }
+.bt-result strong { margin-right:auto; background:#e1f7f1; color:#06785e; padding:4px 10px; border-radius:6px; font-size:14px }
+.bt-result:last-child strong { background:#ffedeb; color:#b83e36 }
+.bt-result .bt-rate { color:var(--ink); font-size:21px; letter-spacing:-.5px }
+.bt-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0; color:var(--muted) }
+.bt-metrics b { display:block; font-size:clamp(15px,1.25vw,19px); font-weight:650; overflow-wrap:anywhere; letter-spacing:-.3px }
+.bt-metrics b:not(.pos,.neg) { color:var(--ink) }
+.bt-meta { margin-top:6px }
+.bt-tools { margin:18px 0 12px; justify-content:space-between }
+#btView { background:#f1f5fa }
+#btView button[aria-pressed=true] { color:var(--accent); background:white }
+#btTable { margin:0; border:1px solid var(--line); border-radius:10px }
+#btTable td,#btTable th { font-size:13px; padding:9px 10px }
+#btTable tr:last-child td { border-bottom:0 }
+#btTable .selected td { color:var(--accent); background:#edf5ff; font-weight:600 }
+#btTable .selected td:first-child { box-shadow:inset 3px 0 var(--accent) }
+#btTable button { min-width:50px; text-align:left }
+.bt-compact { display:none }
+.bt-mean { display:flex; align-items:center; gap:6px; justify-content:flex-end }
+.bt-mean b { min-width:9ch; font-weight:600 }
+.bt-bar { position:relative; width:clamp(55px,7vw,110px); height:8px; background:#eef2f8; border-radius:3px }
+.bt-bar::before { content:""; left:50%; top:-2px; bottom:-2px; position:absolute; width:1px; background:#acb9ca }
+.bt-bar i { position:absolute; height:100%; left:50%; background:currentColor }
+.bt-bar.neg i { left:auto; right:50% }
+#btPager { margin-top:12px }
+#btPrev { margin-left:auto }
+#backtest details { border-top:1px solid var(--line); padding-top:12px; font-size:13px; color:#506885 }
+#backtest summary { cursor:pointer; font-weight:550 }
+#backtest p { margin:8px 0 0 }
+@media (max-width:1150px) {
+  .bt-layout { grid-template-columns:230px minmax(0,1fr); gap:14px }
+  #btInputs,.bt-result { padding:12px }
+  .bt-metrics { gap:6px }
+  nav,html:lang(en) nav { gap:16px; margin-left:3%; white-space:nowrap }
+  .bt-bar { display:none }
+}
+@media (max-width:990px) {
+  .bt-layout { grid-template-columns:minmax(0,1fr) }
+  #btInputs { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; align-items:start }
+  #btInputs>.bt-stack:not(.bt-lev) { grid-column:1; grid-row:2/5 }
+  .bt-lev { grid-area:1/2/3/3; border:0; padding:0 }
+  #btInputs>label:has(input[type=checkbox]) { grid-column:2 }
+  #backtest .bt-head { gap:8px 14px }
+  html:lang(en) .updated { font-size:11px }
+}
+@media (min-width:761px) and (max-width:930px) {
+  .top .updated { display:none }
+  #language { margin-left:auto }
+  nav,html:lang(en) nav { gap:12px; font-size:13px }
+}
+@media (max-width:760px) {
+  #backtest .switch button { min-width:42px; padding-inline:8px; font-size:12px }
+  nav,html:lang(en) nav { margin:0; font-size:13px; gap:clamp(9px,3vw,20px) }
+  .bt-head .switch { margin-left:0 }
+  #btInputs input[type=number],#btInputs select { font-size:16px }
+  .bt-layout { margin:14px 0 }
+  #btTable td,#btTable th { font-size:12px; padding:9px 8px }
+}
+@media (max-width:640px) {
+  #btSummary { grid-template-columns:minmax(0,1fr); gap:8px }
+  .bt-result .bt-rate { font-size:18px }
+  .bt-metrics { margin:9px 0 }
+  .bt-metrics b { font-size:16px }
+  .bt-meta { gap:3px 8px }
+  #btInputs { gap:12px }
+  #btInputs select { font-size:13px }
+  #btInputs .bt-label { flex-wrap:wrap }
+  .bt-result { padding:10px }
+  #btTable.bt-comparison tr > :is(:nth-child(3),:nth-child(5)) { display:none }
+  #btTable.bt-comparison td,#btTable.bt-comparison th { padding:7px 5px }
+  #btTable.bt-comparison button { min-width:0; font-weight:600 }
+  .bt-compact { display:block; color:var(--muted); font-weight:400; font-size:11px }
+  .bt-mean b { min-width:0 }
+}
+@media (max-width:480px) {
+  #btInputs { display:flex; flex-direction:column; align-items:stretch }
+  #btInputs select { font-size:16px }
+  .bt-lev { border-top:1px solid var(--line); padding-top:10px }
+  .bt-head .subtle { order:3; width:100% }
+  .bt-head .switch { margin-left:auto }
+  .bt-metrics b { font-size:14px }
+  html:lang(en) nav { font-size:12px; gap:8px }
+  #language { font-size:11px; padding:4px 6px; gap:3px }
+}
+@media (max-width:400px) {
+  nav,html:lang(en) nav { font-size:11px; gap:7px }
+  #language svg { display:none }
+  #backtest .bt-head { gap:6px }
+  #backtest .switch button { padding-inline:6px }
+  .bt-result { font-size:11px }
+}

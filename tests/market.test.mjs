@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { addMonths, bounds, dataset, dateOf, firstRequired, shift, summarize, validate } from '../scripts/market.mjs';
-import { getPrices, getScores } from '../scripts/source.mjs';
+import { getCandles, getScores } from '../scripts/source.mjs';
 
 test('calendar subtraction clamps to month ends, including leap days', () => {
   assert.equal(addMonths('2024-05-31',-3), '2024-02-29');
@@ -95,7 +95,7 @@ test('missing closes, unexpected gaps, and out-of-range values block publication
 
 test('Coinbase paging handles reversed candles, extra dates, and current unclosed candle', async () => {
   const end = '2025-12-26';
-  const prices = await getPrices(end, async url => {
+  const prices = await getCandles(end, async url => {
     const q = new URL(url).searchParams;
     assert.equal(q.get('granularity'),'86400');
     const candles=[];
@@ -105,8 +105,8 @@ test('Coinbase paging handles reversed candles, extra dates, and current unclose
     assert.ok(candles.length <= 300);
     return candles;
   });
-  assert.equal(prices.get(firstRequired(end)),17.54);
-  assert.equal(prices.get(end),17.54);
+  assert.deepEqual(prices.get(firstRequired(end)),[12,20,1,17.54]);
+  assert.deepEqual(prices.get(end),[12,20,1,17.54]);
   assert.equal(prices.has(shift(end,1)),false);
   assert.equal(prices.size,(Date.parse(end)-Date.parse(firstRequired(end)))/86400000+1);
 });
@@ -142,7 +142,7 @@ test('CoinMarketCap error responses, invalid scores and ambiguous days fail clos
     await assert.rejects(getScores(end,async () => chart([{...row,score}])),/CoinMarketCap score/);
 });
 
-test('published JSON contains only capped periods and matches the offline copy', () => {
+test('published chart periods stay capped and match the offline copy', () => {
   const d = JSON.parse(readFileSync('docs/data/index.json','utf8'));
   validate(d);
   assert.ok(d.asOf < dateOf(Date.now()));

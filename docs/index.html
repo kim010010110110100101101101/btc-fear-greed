@@ -18,6 +18,7 @@
     </a>
     <nav aria-label="页面导航" data-en-label="Page navigation">
       <a href="#overview" data-en="Overview" class="current">市场概览</a>
+      <a href="#backtest" data-en="Backtest">多空回测</a>
       <a href="#history" data-en="History">历史明细</a>
       <a href="#method" data-en="Methodology">数据口径</a>
     </nav>
@@ -90,6 +91,103 @@
     </div>
   </section>
 
+  <section class="panel" id="backtest" aria-labelledby="btTitle">
+    <div class="row bt-head">
+      <h2 id="btTitle" data-en="BTC strategy backtest">BTC 多空回测</h2>
+      <span class="subtle" id="btDates"></span>
+      <div class="switch" id="btStrategy" role="group" aria-label="平仓方式" data-en-label="Exit rule">
+        <button data-key="index" data-en="Index exit" aria-pressed="true">指数平仓</button>
+        <button data-key="fixed" data-en="Fixed days" aria-pressed="false">固定天数</button>
+      </div>
+    </div>
+    <div class="bt-layout">
+      <form id="btInputs" autocomplete="off">
+        <label><span data-en="Test period">样本区间</span>
+          <select id="btWindow">
+            <option value="all" data-en="Full history">全部历史</option>
+            <option value="recent" data-en="Last 3 months">近 3 个月</option>
+            <option value="year" data-en="Year to date">今年以来</option>
+            <option value="before" data-en="Through last year">截至去年末</option>
+          </select>
+        </label>
+        <div id="btIndexFields" class="bt-stack">
+          <label><span data-en="Entry condition">开仓条件</span>
+            <select id="btTrigger">
+              <option value="below" data-en="Index below entry level">指数低于开仓线</option>
+              <option value="above" data-en="Index at or above entry level">指数达到或高于开仓线</option>
+            </select>
+          </label>
+          <label><span class="bt-label"><span data-en="Entry">开仓指数</span><output for="btEntry"></output></span>
+            <input id="btEntry" type="range" min="1" max="99" value="20">
+          </label>
+          <label><span class="bt-label"><span data-en="Exit">平仓指数</span><output for="btExit"></output></span>
+            <input id="btExit" type="range" min="20" max="100" value="64">
+          </label>
+          <label><span class="bt-label"><span data-en="BTC price stop">BTC 价格止损</span><output for="btStop"></output></span>
+            <input id="btStop" type="range" min="0" max="30" value="5">
+          </label>
+        </div>
+        <div id="btFixedFields" class="bt-stack" hidden>
+          <label><span data-en="Holding period">持有天数</span>
+            <select id="btHold">
+              <option>1</option><option>3</option><option selected>7</option><option>14</option><option>30</option>
+            </select>
+          </label>
+          <label><span class="bt-label"><span data-en="Long below">低于此值做多</span><output for="btLong"></output></span>
+            <input id="btLong" type="range" min="10" max="40" value="16">
+          </label>
+          <label><span class="bt-label"><span data-en="Short at or above">达到此值做空</span><output for="btShort"></output></span>
+            <input id="btShort" type="range" min="60" max="90" value="86">
+          </label>
+        </div>
+        <div class="bt-stack bt-lev">
+          <div class="bt-label">
+            <label for="btLev" id="btLevText" data-en="Leverage">杠杆倍数</label>
+            <span><input id="btLevValue" type="number" min="1" max="100" value="5" aria-labelledby="btLevText"> ×</span>
+          </div>
+          <input id="btLev" type="range" min="1" max="100" value="5">
+          <div class="bt-stack" id="btSecond" hidden>
+            <div class="bt-label">
+              <label for="btShortLev" id="btShortText" data-en="Short leverage">做空杠杆</label>
+              <span><input id="btShortLevValue" type="number" min="1" max="100" value="5" aria-labelledby="btShortText"> ×</span>
+            </div>
+            <input id="btShortLev" type="range" min="1" max="100" value="5">
+          </div>
+          <label><input id="btSplit" type="checkbox"><span data-en="Set long and short separately">多空分别设置</span></label>
+        </div>
+        <label><input id="btCross" type="checkbox" checked><span data-en="Enter only on a crossing">仅在跨过开仓线时入场</span></label>
+        <label><input id="btFees" type="checkbox" checked><span data-en="0.10% round-trip cost on notional">往返成本为仓位的 0.10%</span></label>
+      </form>
+      <div class="bt-output">
+        <div id="btSummary" aria-live="polite"></div>
+        <div class="row bt-tools">
+          <div class="switch" id="btSide" role="group" aria-label="查看方向" data-en-label="Inspect direction">
+            <button data-key="long" data-en="Long">做多</button>
+            <button data-key="short" data-en="Short">做空</button>
+          </div>
+          <div class="switch" id="btView" role="group" aria-label="对比方式" data-en-label="Compare or inspect">
+            <button data-key="threshold" id="btCompare">平仓线对比</button>
+            <button data-key="stop" id="btStopView" data-en="Stops">止损对比</button>
+            <button data-key="trades" data-en="Trades">交易明细</button>
+          </div>
+        </div>
+        <div class="scroll" id="btTable"></div>
+        <div id="btPager" class="row pager" hidden>
+          <span id="btCount"></span>
+          <button class="outline" id="btPrev" data-en="Previous">上一页</button>
+          <span id="btPage"></span>
+          <button class="outline" id="btNext" data-en="Next">下一页</button>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary data-en="Execution and risk assumptions">成交、止损与强平口径</summary>
+      <p data-en="Each direction is simulated independently using all remaining equity. Index orders fill at the next UTC close. Only completed trades count toward win rates and mean returns. The final open trade is marked at the last close with estimated costs.">多空独立模拟，每次使用全部剩余权益。指数信号在次日 UTC 收盘成交。胜率和均值仅统计已平仓交易，未平仓按最后收盘价扣除估算成本计入期末权益。</p>
+      <p data-en="Stops use the adverse BTC price change from entry. Set the stop to zero to disable it. Fixed-day trades have no price stop. Intraday stops and estimated liquidations take priority over closing orders. A gap fills at the open.">止损按 BTC 相对开仓价的反向涨跌幅触发，调至 0 可关闭。固定天数模式不设价格止损。按日内高低价判断先触及止损还是强平，优先于收盘订单，跳空按开盘价成交。</p>
+      <p data-en="Linear contracts, 1×–100× leverage. The model reserves round-trip costs on entry notional and assumes maintenance margin of 0.5% of current notional. Estimated liquidations use Coinbase spot prices. Funding, liquidation fees and extra slippage are excluded.">模拟 1× 至 100× 线性合约，按开仓名义金额预留往返成本，维持保证金率假设为当前仓位价值的 0.5%。使用 Coinbase 现货价格估算强平，未计资金费、强平费和额外滑点。</p>
+    </details>
+  </section>
+
   <section class="panel" id="history">
     <div class="row"><h2 data-en="History">历史明细</h2><span id="detailTitle" class="subtle"></span>
       <button id="download" class="outline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span data-en="Export CSV">导出 CSV</span></button>
@@ -125,6 +223,8 @@
   <a href="#overview" data-en="Back to top ↑">返回顶部 ↑</a>
 </footer>
 <script src="assets/i18n.js"></script>
+<script src="assets/backtest.js"></script>
+<script src="assets/simulator.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

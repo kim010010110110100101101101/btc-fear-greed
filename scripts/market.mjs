@@ -64,6 +64,38 @@ export function dataset(end, scores, prices) {
     indexSource: 'CoinMarketCap', priceSource: 'Coinbase Exchange', missingIndex: [], series };
 }
 
+// Keep one dated tuple per UTC day alongside the capped chart windows.
+export function marketSnapshot(end, scores, bars) {
+  const prices = new Map(), backtest = [];
+  for (let date = firstRequired(end); date <= end; date = shift(date, 1)) {
+    const bar = bars.get(date);
+    if (!Array.isArray(bar) || bar.length !== 4 || !bar.every(n => Number.isFinite(n) && n > 0))
+      throw Error('Missing or invalid BTC-USD candle: ' + date);
+    const [open, high, low, close] = bar;
+    if (low > Math.min(open, close) || high < Math.max(open, close))
+      throw Error('Inconsistent BTC-USD candle: ' + date);
+    prices.set(date, close);
+    backtest.push([date, scores.get(date), ...bar]);
+  }
+  return { ...dataset(end, scores, prices), backtest };
+}
+
+export function validateSnapshot(data) {
+  validate(data);
+  const scores = new Map(), bars = new Map();
+  let expected = firstRequired(data.asOf);
+  for (const [date, score, ...bar] of data.backtest) {
+    if (date !== expected) throw Error('Unexpected backtest date: ' + date);
+    scores.set(date, score);
+    bars.set(date, bar);
+    expected = shift(date, 1);
+  }
+  if (expected !== shift(data.asOf, 1)) throw Error('Incomplete backtest window');
+  const rebuilt = marketSnapshot(data.asOf, scores, bars);
+  if (JSON.stringify(rebuilt.series) !== JSON.stringify(data.series))
+    throw Error('Backtest and dashboard series disagree');
+}
+
 export function validate(data) {
   const { asOf, series, missingIndex } = data;
   if (data.indexSource !== 'CoinMarketCap' || data.priceSource !== 'Coinbase Exchange')
